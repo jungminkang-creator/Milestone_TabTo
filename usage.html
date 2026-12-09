@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabTo 2026년 사용량 분석 · 2027년 예측</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+.viz-root{
+  color-scheme:dark;
+  --ink:#000000; --brand:#f34d1b;
+  --page:#000000; --surface-1:#000000; --text-primary:#f5f4ef; --text-secondary:#a3a3aa;
+  --grid:#232327; --axis:#55555d; --border:#2e2e33;
+  --series-1:#f34d1b; --series-2:#3b8ff0; --series-3:#00b894; --series-4:#cf8e00; --series-5:#dc6096;
+  --other:#7a7a83; --tip-bg:#f5f4ef; --tip-fg:#0a0a0b; --tip-sub:#55555d;
+  --font-sans:"Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR","Malgun Gothic",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --font-display:"Outfit","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+.viz-root{background:var(--page);color:var(--text-primary);font-family:var(--font-sans);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--brand);color:#fff}
+.deck{width:1280px;margin:0 auto}
+.slide{position:relative;width:1280px;height:720px;background:#000;padding:40px 56px 44px;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--border)}
+.slide .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:56px;right:56px;bottom:16px;display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);font-family:var(--font-display);letter-spacing:.06em}
+.brand{font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing:-0.01em}
+.cover hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:24px 0 0;width:100%}
+.cover h1{font-size:68px;line-height:1.12;margin:16px 0 20px;font-weight:700;letter-spacing:-0.02em}
+.cover .sub{color:var(--text-secondary);font-size:19px;margin:0}
+.cover .eyebrow{font-size:15px}
+.eyebrow{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.sec{margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--text-primary)}
+.sec h2{font-size:34px;margin:4px 0 0;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
+.lede{color:var(--text-secondary);font-size:16px;margin:0 0 14px;line-height:1.6}
+.tiles{display:grid;gap:12px}
+.tile,.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px}
+.tile{padding:18px 20px;min-width:0}
+.tile .l{font-size:13px;color:var(--text-secondary);font-weight:500}
+.tile .l b{color:var(--brand);font-weight:700}
+.tile .v{font-family:var(--font-display);font-size:34px;font-weight:700;margin-top:6px;letter-spacing:-0.02em;line-height:1.1}
+.tile .w{font-size:16px;font-weight:600;margin-top:6px}
+.tile .d{font-size:13px;color:var(--text-secondary);margin-top:8px;line-height:1.5}
+.tile .d b{color:var(--brand);font-weight:700}
+.tile .d.s{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.tile.total{display:flex;align-items:baseline;gap:22px;padding:24px 28px}
+.tile.total .l{font-size:16px}
+.tile.total .v{font-size:72px;color:var(--brand);margin:0}
+.tile.total .d{font-size:18px;margin:0}
+.tiles.months{grid-template-columns:repeat(5,1fr)}
+.tiles.months .tile{padding:22px 20px 20px}
+.tiles.months .tile .v{font-size:40px}
+.tiles.months .tile.est .v{color:var(--brand)}
+.fc-grid{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:stretch}
+.fc-grid .lede{font-size:14px;margin:0 0 12px}
+#fc-tiles{grid-template-columns:1fr}
+#fc-tiles .tile{padding:14px 18px}
+#fc-tiles .tile .v{font-size:32px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;padding:18px 18px 12px;min-width:0}
+.card h3{font-size:16px;font-weight:700;margin:0}
+.card .cs{font-size:13px;color:var(--text-secondary);margin:3px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.lk{width:14px;height:2px;border-radius:1px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--font-sans);fill:var(--text-secondary);font-size:11px;font-variant-numeric:tabular-nums}
+svg text.val{fill:var(--text-primary);font-weight:600}
+.seg{cursor:default;outline:none}
+.seg:hover,.seg:focus{filter:brightness(1.15)}
+.rank{display:grid;grid-template-columns:minmax(120px,46%) 1fr 72px;gap:9px 10px;align-items:center;font-size:14px;margin-top:10px}
+.rank .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .t{height:20px;display:flex;align-items:center;outline:none}
+.rank .b{height:12px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.rank .t:hover .b,.rank .t:focus .b{filter:brightness(1.15)}
+.rank .x{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+details{margin-top:8px;font-size:12px}
+summary{cursor:pointer;color:var(--text-secondary)}
+details[open]{position:absolute;left:12px;right:12px;bottom:10px;z-index:5;background:#0d0d0f;border:1px solid var(--axis);border-radius:10px;padding:10px 12px;max-height:86%;overflow:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-primary);border-bottom:1px solid var(--text-primary)}
+.tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-fg);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;z-index:10;display:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.tip .h{color:var(--tip-sub);margin-bottom:2px}
+.tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .r b{font-weight:650;font-variant-numeric:tabular-nums}
+.tip .r span{display:inline-flex;align-items:center;gap:6px;color:var(--tip-sub)}
+.notes{font-size:19px;line-height:1.7;margin:0;padding:0;list-style:none}
+.notes li{padding:14px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:150px 1fr;gap:16px}
+.notes li b{color:var(--brand);font-weight:600}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.pdf{font:600 13px var(--font-sans);color:#fff;background:var(--brand);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.pdf:hover,.pdf:focus-visible{filter:brightness(1.1)}
+@page{size:1280px 720px;margin:0}
+@media print{.bar,.tip{display:none !important}.deck{zoom:1 !important}.slide{break-after:page;border:0}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="bar"><span>TabTo · 2026년 사용량 분석 · 2027년 예측</span><button type="button" class="pdf" onclick="window.print()">PDF 다운로드</button></div>
+<div class="deck">
+<section class="slide cover">
+  <div class="brand">TabTo</div><hr>
+  <div class="body">
+    <div class="eyebrow">AI 기술본부 · 2026 TabTo · 2026.12.09</div>
+    <h1>2026년 사용량 분석<br>2027년 예측</h1>
+    <p class="sub">GIANTSTEP 사내 사용 · 8~11월 확정분 · 단위 USD (콘솔 과금 기준)</p>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>1 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · Summary</div><h2>요약</h2></div>
+  <div class="body">
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile total"><div class="l">8~11월 누계</div><div class="v">$122.8K</div><div class="d">약 1.72억 원 (환율 1,400원)</div></div>
+  </div>
+  <div class="tiles months">
+    <div class="tile"><div class="l">8월 사용금액</div><div class="v">$13,019</div><div class="w">약 1,823만 원</div><div class="d">7월 $255 대비 +$12,764 · 도입 첫 달</div></div>
+    <div class="tile"><div class="l">9월 사용금액</div><div class="v">$28,034</div><div class="w">약 3,925만 원</div><div class="d">전월 대비 <b>+$15,015 (+115%)</b></div></div>
+    <div class="tile"><div class="l">10월 사용금액</div><div class="v">$31,081</div><div class="w">약 4,351만 원</div><div class="d">전월 대비 <b>+$3,046 (+11%)</b></div></div>
+    <div class="tile"><div class="l">11월 사용금액</div><div class="v">$50,667</div><div class="w">약 7,093만 원</div><div class="d">전월 대비 <b>+$19,587 (+63%)</b></div></div>
+    <div class="tile est"><div class="l">12월 <b>예상</b> 사용금액</div><div class="v">$65,000</div><div class="w">약 9,100만 원</div><div class="d">전월 대비 <b>+$14,333 (+28%)</b> · 추정</div><div class="d s">12월 1~9일 실적 $18,950 (약 2,653만 원)</div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>2 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2027 · Forecast</div><h2>2027년 예측</h2></div>
+  <div class="body">
+  <div class="fc-grid">
+    <div>
+      <p class="lede">전액 카드 결제, 사내 사용만 가정한 월 결제액입니다. 8~12월의 월평균 증가폭 $12.7K가 멈추는 경우(정체), 절반으로 줄어드는 경우(기준), 그대로 이어지는 경우(고성장)로 나눴습니다. 환율 1,400원.</p>
+      <div class="tiles" id="fc-tiles"></div>
+    </div>
+    <div class="card"><h3>월 결제액 예측과 카드 한도</h3><div class="cs">단위 억 원 · 12월은 9일치로 추정한 값 · 가로선은 카드 한도</div><div id="fc"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>3 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · By Vendor</div><h2>벤더별</h2></div>
+  <div class="body">
+  <p class="lede">fal·BytePlus·Higgsfield 세 곳이 99%입니다. 11월에 BytePlus가 fal을 넘었고 Higgsfield가 석 달 만에 $14.9K가 됐습니다.</p>
+  <div class="row">
+    <div class="card"><h3>월별 사용금액과 벤더 구성</h3><div class="cs">막대 위 숫자는 월 합계</div><div id="v-stack"></div></div>
+    <div class="card"><h3>벤더별 월 추이</h3><div class="cs">선 끝 숫자는 11월 금액</div><div id="v-line"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>4 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · By Model</div><h2>모델별</h2></div>
+  <div class="body">
+  <p class="lede">Seedance 계열이 절반 이상입니다. 1회 약 $8인 Genjutsu가 9월 출시 뒤 11월에 $12.1K까지 올랐습니다.</p>
+  <div class="row">
+    <div class="card"><h3>월별 사용금액과 모델군 구성</h3><div class="cs">막대 위 숫자는 월 합계</div><div id="m-stack"></div></div>
+    <div class="card"><h3>개별 모델 상위 10개 (8~11월 누계)</h3><div class="cs">같은 모델도 벤더와 방식이 다르면 따로 집계</div><div id="m-rank"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>5 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · Month over Month</div><h2>월별 증감 · 전체와 벤더</h2></div>
+  <div class="body">
+  <p class="lede">전월 대비 늘거나 줄어든 금액입니다. 11월 증가분 $19.6K의 절반 이상이 Higgsfield(Genjutsu)이고, 팀으로는 영상제작1본부가 거의 전부를 만들었습니다.</p>
+  <div class="row">
+    <div class="card"><h3>전체 증감</h3><div class="cs">전월 대비, 막대 끝 숫자는 증감액</div><div id="d-total"></div></div>
+    <div class="card"><h3>벤더별 증감</h3><div class="cs">월마다 가장 크게 움직인 벤더에 숫자 표시</div><div id="d-vendor"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>6 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · Month over Month</div><h2>월별 증감 · 팀과 모델군</h2></div>
+  <div class="body">
+  <p class="lede">월마다 가장 크게 움직인 항목에 숫자를 표시했습니다. 10월은 CP본부가, 11월은 영상제작1본부와 Genjutsu가 증가를 이끌었습니다.</p>
+  <div class="row">
+    <div class="card"><h3>팀별 증감</h3><div class="cs">월마다 가장 크게 움직인 팀에 숫자 표시</div><div id="d-team"></div></div>
+    <div class="card"><h3>모델군별 증감</h3><div class="cs">월마다 가장 크게 움직인 모델군에 숫자 표시</div><div id="d-family"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>7 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">Notes</div><h2>출처와 한계</h2></div>
+  <div class="body">
+  <ul class="notes">
+    <li><b>출처</b><span>TabTo 관리자 콘솔 model-usage CSV(8~11월)와 팀별 월간 사용량 PDF. 환불·반환된 실행은 뺀 확정 사용량입니다.</span></li>
+    <li><b>12월</b><span>월이 끝나지 않아 구성·증감 차트에는 싣지 않았고, 요약과 예측에만 추정치(약 $65,000)로 넣었습니다.</span></li>
+    <li><b>팀별 금액</b><span>PDF의 달러 단위 반올림 값이라 합계가 몇 달러 다를 수 있습니다.</span></li>
+    <li><b>예측</b><span>확정 4개월과 12월 추정만으로 만든 것이라 오차가 큽니다. 외부 고객 사용분과 프로젝트가 몰리는 달의 변동은 들어 있지 않습니다.</span></li>
+  </ul>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>8 / 9</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · By Team</div><h2>팀별</h2></div>
+  <div class="body">
+  <p class="lede">영상제작1본부와 AI사업부가 80%를 씁니다. CP본부는 10월 한 달만 $10.9K로 튀었습니다.</p>
+  <div class="row">
+    <div class="card"><h3>월별 사용금액과 팀 구성</h3><div class="cs">막대 위 숫자는 월 합계</div><div id="t-stack"></div></div>
+    <div class="card"><h3>팀별 8~11월 누계</h3><div class="cs">큰 순서, 소액 4개 팀은 기타로 묶음</div><div id="t-rank"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>9 / 9</span></div>
+</section>
+</div>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+const MONTHS=['8월','9월','10월','11월'];
+const C={s1:'var(--series-1)',s2:'var(--series-2)',s3:'var(--series-3)',s4:'var(--series-4)',s5:'var(--series-5)',o:'var(--other)'};
+const VENDOR=[
+  {name:'fal',color:C.s1,v:[8844.34,13890.50,17402.69,16684.25]},
+  {name:'BytePlus',color:C.s2,v:[4100.65,12266.69,9924.83,18747.82]},
+  {name:'Higgsfield',color:C.s3,v:[0,1223.63,3266.87,14858.41]},
+  {name:'기타 10곳',color:C.o,v:[74.36,653.57,486.13,376.75]}
+];
+const TEAM=[
+  {name:'영상제작1본부',color:C.s1,v:[2789,14534,12781,33680]},
+  {name:'AI사업부',color:C.s2,v:[6321,10040,5652,13050]},
+  {name:'CP본부',color:C.s3,v:[870,1211,10898,1604]},
+  {name:'기타 팀',color:C.o,v:[3039,2249,1750,2333]}
+];
+const TEAM_RANK=[['영상제작1본부',63784],['AI사업부',35063],['CP본부',14583],['PD TF실',3713],['VIRTUAL-X PD',1707],['AI 기술본부',1422],['ART본부',1396],['공간사업본부',684],['기타 4개 팀',452]];
+const FAMILY=[
+  {name:'Seedance',color:C.s1,v:[8048,15804,19036,22294]},
+  {name:'Genjutsu',color:C.s2,v:[0,1178,2710,12135]},
+  {name:'Wan',color:C.s3,v:[5,2694,3644,4632]},
+  {name:'GPT Image',color:C.s4,v:[2140,3024,1411,1638]},
+  {name:'Kling',color:C.s5,v:[1253,2075,701,3623]},
+  {name:'기타 모델',color:C.o,v:[1573,3259,3579,6345]}
+];
+const MODEL_RANK=[['Seedance 2.5 · v2v · BytePlus',31544],['Wan 3.0 Prime · v2v · fal',9272],['Genjutsu Object Swap · Higgsfield',8827],['Seedance 2.5 · v2v · fal',7561],['Seedance 2.5 · i2v · fal',7199],['Genjutsu Motion Transfer · Higgsfield',6979],['Seedance 2.5 · i2v · BytePlus',5461],['Seedance 2.0 · v2v · BytePlus',4942],['GPT Image 2 Edit · i2i · fal',4551],['Seedance 2.0 · v2v · fal',3744]];
+const GRAND=122801;
+
+const NS='http://www.w3.org/2000/svg';
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const kfmt=n=>n===0?'0':'$'+(n/1000)+'K';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function h(tag,cls,parent,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+
+const tip=document.getElementById('tip');
+function showTip(evt,head,rows){
+  tip.replaceChildren();
+  h('div','h',tip,head);
+  rows.forEach(r=>{const d=h('div','r',tip);const s=h('span','',d);if(r.color){const k=h('i','lk',s);k.style.background=r.color}s.appendChild(document.createTextNode(r.label));h('b','',d,r.value)});
+  tip.style.display='block';
+  let x=evt.clientX+14,y=evt.clientY+14;
+  if(evt.clientX==null||(evt.clientX===0&&evt.clientY===0)){const b=evt.target.getBoundingClientRect();x=b.right+8;y=b.top}
+  const w=tip.offsetWidth,hh=tip.offsetHeight;
+  if(x+w>innerWidth-8)x=Math.max(8,x-w-28);
+  if(y+hh>innerHeight-8)y=Math.max(8,y-hh-28);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.style.display='none'}
+
+function legend(root,series,line){const l=h('div','legend',root);series.forEach(s=>{const sp=h('span','',l);const k=h('i',line?'lk':'sw',sp);k.style.background=s.color;sp.appendChild(document.createTextNode(s.name))})}
+function tableView(root,series){
+  const d=h('details','',root);h('summary','',d,'표로 보기');
+  const t=h('table','',d);const tr=h('tr','',h('thead','',t));h('th','',tr,'구분');MONTHS.forEach(m=>h('th','',tr,m));h('th','',tr,'합계');
+  const tb=h('tbody','',t);
+  series.forEach(s=>{const r=h('tr','',tb);h('td','',r,s.name);s.v.forEach(x=>h('td','',r,usd(x)));h('td','',r,usd(s.v.reduce((a,b)=>a+b,0)))});
+  const r=h('tr','',tb);h('td','',r,'월 합계');let g=0;MONTHS.forEach((m,i)=>{const s=series.reduce((a,b)=>a+b.v[i],0);g+=s;h('td','',r,usd(s))});h('td','',r,usd(g));
+}
+function axis(svg,W,H,P,max,step){
+  for(let t=0;t<=max;t+=step){const y=P.t+(H-P.t-P.b)*(1-t/max);
+    el('line',{x1:P.l,x2:W-P.r,y1:y,y2:y,stroke:t===0?'var(--axis)':'var(--grid)','stroke-width':1},svg);
+    el('text',{x:P.l-8,y:y+4,'text-anchor':'end'},svg,kfmt(t));}
+}
+
+function stacked(id,series,max,step){
+  const root=document.getElementById(id);legend(root,series,false);
+  const W=480,H=270,P={l:44,r:12,t:22,b:28},bw=24,gap=2;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'월별 누적 막대 차트'},null);root.appendChild(svg);
+  axis(svg,W,H,P,max,step);
+  const ph=H-P.t-P.b,pw=W-P.l-P.r,band=pw/MONTHS.length;
+  MONTHS.forEach((m,i)=>{
+    const cx=P.l+band*(i+.5),x=cx-bw/2;const total=series.reduce((a,b)=>a+b.v[i],0);
+    let y=H-P.b;const live=series.filter(s=>s.v[i]/max*ph>=1);
+    live.forEach((s,j)=>{
+      const hh=s.v[i]/max*ph,top=j===live.length-1;const y0=y-hh,hdraw=Math.max(1,hh-(j===0?0:gap));
+      let shape;
+      if(top&&hdraw>4){const r=4;shape=el('path',{d:`M${x},${y0+hdraw}V${y0+r}Q${x},${y0} ${x+r},${y0}H${x+bw-r}Q${x+bw},${y0} ${x+bw},${y0+r}V${y0+hdraw}Z`,fill:s.color},svg)}
+      else shape=el('rect',{x,y:y0,width:bw,height:hdraw,fill:s.color},svg);
+      shape.setAttribute('class','seg');shape.setAttribute('tabindex','0');
+      shape.setAttribute('aria-label',`${m} ${s.name} ${usd(s.v[i])}`);
+      const show=e=>showTip(e,m+' · 합계 '+usd(total),[{color:s.color,label:s.name,value:usd(s.v[i])+' ('+Math.round(s.v[i]/total*100)+'%)'}]);
+      shape.addEventListener('pointermove',show);shape.addEventListener('focus',show);
+      shape.addEventListener('pointerleave',hideTip);shape.addEventListener('blur',hideTip);
+      y=y0;
+    });
+    el('text',{x:cx,y:y-6,'text-anchor':'middle',class:'val'},svg,'$'+(total/1000).toFixed(1)+'K');
+    el('text',{x:cx,y:H-P.b+17,'text-anchor':'middle'},svg,m);
+  });
+  tableView(root,series);
+}
+
+function lines(id,series,max,step){
+  const root=document.getElementById(id);legend(root,series,true);
+  const W=480,H=270,P={l:44,r:86,t:22,b:28};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'월별 추이 선 차트'},null);root.appendChild(svg);
+  axis(svg,W,H,P,max,step);
+  const ph=H-P.t-P.b,pw=W-P.l-P.r;
+  const X=i=>P.l+12+(pw-24)*i/(MONTHS.length-1),Y=v=>P.t+ph*(1-v/max);
+  MONTHS.forEach((m,i)=>el('text',{x:X(i),y:H-P.b+17,'text-anchor':'middle'},svg,m));
+  const cross=el('line',{y1:P.t,y2:H-P.b,stroke:'var(--axis)','stroke-width':1,visibility:'hidden'},svg);
+  series.forEach(s=>{
+    el('path',{d:s.v.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(''),fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    s.v.forEach((v,i)=>el('circle',{cx:X(i),cy:Y(v),r:4,fill:s.color,stroke:'var(--surface-1)','stroke-width':2},svg));
+    const n=s.v.length-1;
+    el('text',{x:X(n)+10,y:Y(s.v[n])+4,class:'val'},svg,'$'+(s.v[n]/1000).toFixed(1)+'K');
+    el('text',{x:X(n)+10+((('$'+(s.v[n]/1000).toFixed(1)+'K').length)*6.6)+4,y:Y(s.v[n])+4},svg,s.name.split(' ')[0]);
+  });
+  const hit=el('rect',{x:P.l,y:P.t,width:pw,height:ph,fill:'transparent',tabindex:0,'aria-label':'월별 값 보기'},svg);
+  const at=i=>{cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('visibility','visible')};
+  hit.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect();const px=(e.clientX-b.left)/b.width*W;let i=Math.round((px-P.l-12)/((pw-24)/(MONTHS.length-1)));i=Math.max(0,Math.min(MONTHS.length-1,i));at(i);
+    showTip(e,MONTHS[i],series.map(s=>({color:s.color,label:s.name,value:usd(s.v[i])})))});
+  hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+  tableView(root,series);
+}
+
+function ranked(id,rows){
+  const root=document.getElementById(id);const max=rows[0][1];const g=h('div','rank',root);
+  rows.forEach(([name,v])=>{
+    const n=h('div','n',g,name);n.title=name;
+    const t=h('div','t',g);t.tabIndex=0;t.setAttribute('aria-label',name+' '+usd(v));
+    const b=h('div','b',t);b.style.width=(v/max*100)+'%';
+    h('div','x',g,usd(v));
+    const show=e=>showTip(e,name,[{label:'8~11월 누계',value:usd(v)},{label:'전체 대비',value:(v/GRAND*100).toFixed(1)+'%'}]);
+    t.addEventListener('pointermove',show);t.addEventListener('focus',show);t.addEventListener('pointerleave',hideTip);t.addEventListener('blur',hideTip);
+  });
+}
+
+function deltaBars(id,series,min,max,step){
+  const root=document.getElementById(id);if(series.length>1)legend(root,series,false);
+  const DM=MONTHS.slice(1);const ds=series.map(s=>({name:s.name,color:s.color,d:DM.map((m,i)=>s.v[i+1]-s.v[i])}));
+  const W=480,H=270,P={l:48,r:12,t:22,b:28};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'전월 대비 증감 막대 차트'},null);root.appendChild(svg);
+  const ph=H-P.t-P.b,pw=W-P.l-P.r,Y=v=>P.t+ph*(1-(v-min)/(max-min));
+  for(let t=min;t<=max;t+=step){el('line',{x1:P.l,x2:W-P.r,y1:Y(t),y2:Y(t),stroke:t===0?'var(--axis)':'var(--grid)','stroke-width':1},svg);
+    el('text',{x:P.l-8,y:Y(t)+4,'text-anchor':'end'},svg,t===0?'0':(t<0?'−$':'$')+Math.abs(t)/1000+'K');}
+  const band=pw/DM.length,n=ds.length,bw=Math.min(24,(band-28)/n-2),gw=n*bw+(n-1)*2;
+  const sg=v=>(v<0?'−$':'+$')+(Math.abs(v)/1000).toFixed(1)+'K';
+  DM.forEach((m,i)=>{
+    const cx=P.l+band*(i+.5);let big=0;ds.forEach((s,j)=>{if(Math.abs(s.d[i])>Math.abs(ds[big].d[i]))big=j});
+    ds.forEach((s,j)=>{
+      const v=s.d[i],x=cx-gw/2+j*(bw+2),y0=Y(0),y1=Y(v),hh=Math.abs(y1-y0);if(hh<1)return;
+      const r=Math.min(4,hh),up=v>=0;
+      const d=up?`M${x},${y0}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+bw-r}Q${x+bw},${y1} ${x+bw},${y1+r}V${y0}Z`
+                :`M${x},${y0}V${y1-r}Q${x},${y1} ${x+r},${y1}H${x+bw-r}Q${x+bw},${y1} ${x+bw},${y1-r}V${y0}Z`;
+      const b=el('path',{d,fill:s.color,class:'seg',tabindex:0,'aria-label':`${m} ${s.name} ${sg(v)}`},svg);
+      const show=e=>showTip(e,m+' · 전월 대비',[{color:s.color,label:s.name,value:sg(v)}]);
+      b.addEventListener('pointermove',show);b.addEventListener('focus',show);b.addEventListener('pointerleave',hideTip);b.addEventListener('blur',hideTip);
+      if(j===big||n===1)el('text',{x:x+bw/2,y:up?y1-6:y1+14,'text-anchor':'middle',class:'val'},svg,sg(v));
+    });
+    el('text',{x:cx,y:H-P.b+17,'text-anchor':'middle'},svg,m);
+  });
+  const dt=h('details','',root);h('summary','',dt,'표로 보기');const t=h('table','',dt);const tr=h('tr','',h('thead','',t));h('th','',tr,'구분');DM.forEach(m=>h('th','',tr,m));
+  const tb=h('tbody','',t);ds.forEach(s=>{const r=h('tr','',tb);h('td','',r,s.name);s.d.forEach(x=>h('td','',r,(x<0?'−':'+')+usd(Math.abs(x))))});
+}
+
+function forecast(id){
+  const root=document.getElementById(id);
+  const FX=1400/1e8,ACT=[13019.35,28034.39,31080.52,50667.23],DEC=65000,SL=12660;
+  const LAB=['8월','9월','10월','11월','12월','1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  const SC=[{name:'고성장',color:C.s2,k:1},{name:'기준',color:C.s1,k:.5},{name:'정체',color:C.s3,k:0}];
+  SC.forEach(s=>s.v=Array.from({length:13},(_,i)=>(DEC+SL*s.k*i)*FX));
+  const act=ACT.map(x=>x*FX);
+  const lg=h('div','legend',root);[{name:'실적',color:'var(--text-primary)'},...SC].forEach(s=>{const sp=h('span','',lg);const k=h('i','lk',sp);k.style.background=s.color;sp.appendChild(document.createTextNode(s.name))});
+  const W=720,H=340,P={l:44,r:96,t:22,b:44},max=3.5;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'2027년 월 결제액 예측 선 차트'},null);root.appendChild(svg);
+  const ph=H-P.t-P.b,pw=W-P.l-P.r,X=i=>P.l+14+(pw-28)*i/16,Y=v=>P.t+ph*(1-v/max);
+  for(let t=0;t<=max+1e-9;t+=.5){const lim=t===1||t===2||t===3;
+    el('line',{x1:P.l,x2:W-P.r,y1:Y(t),y2:Y(t),stroke:(t===0||lim)?'var(--axis)':'var(--grid)','stroke-width':lim?1.5:1},svg);
+    el('text',{x:P.l-8,y:Y(t)+4,'text-anchor':'end'},svg,t===0?'0':t+'억');
+    if(lim)el('text',{x:P.l+8,y:Y(t)-6},svg,'카드 한도 월 '+t+'억'+(t===1?' (현재)':'')+' · 연 '+(t*12)+'억');}
+  const tiles=document.getElementById('fc-tiles');
+  [SC[2],SC[1],SC[0]].forEach(s=>{const yr=s.v.slice(1).reduce((a,b)=>a+b,0);const t=h('div','tile',tiles);
+    const l=h('div','l',t);const k=h('i','lk',l);k.style.background=s.color;k.style.marginRight='6px';k.style.verticalAlign='middle';l.appendChild(document.createTextNode(s.name+' · 2027년 연간 결제액'));
+    h('div','v',t,yr.toFixed(1)+'억 원');h('div','d',t,'월평균 '+(yr/12).toFixed(2)+'억 · 최대 월 '+s.v[12].toFixed(2)+'억');});
+  LAB.forEach((m,i)=>el('text',{x:X(i),y:H-P.b+17,'text-anchor':'middle'},svg,m));
+  el('text',{x:X(0),y:H-P.b+33,'text-anchor':'middle'},svg,'2026년');el('text',{x:X(5),y:H-P.b+33,'text-anchor':'middle'},svg,'2027년');
+  el('line',{x1:(X(4)+X(5))/2,x2:(X(4)+X(5))/2,y1:P.t,y2:H-P.b,stroke:'var(--grid)','stroke-width':1},svg);
+  const cross=el('line',{y1:P.t,y2:H-P.b,stroke:'var(--axis)','stroke-width':1,visibility:'hidden'},svg);
+  const path=(pts,color)=>el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(''),fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  SC.forEach(s=>{path(s.v.map((v,i)=>[X(i+4),Y(v)]),s.color);
+    el('circle',{cx:X(16),cy:Y(s.v[12]),r:4,fill:s.color,stroke:'var(--surface-1)','stroke-width':2},svg);
+    el('text',{x:X(16)+10,y:Y(s.v[12])+4,class:'val'},svg,s.v[12].toFixed(2)+'억');el('text',{x:X(16)+52,y:Y(s.v[12])+4},svg,s.name);});
+  path(act.concat([DEC*FX]).map((v,i)=>[X(i),Y(v)]),'var(--text-primary)');
+  act.forEach((v,i)=>el('circle',{cx:X(i),cy:Y(v),r:4,fill:'var(--text-primary)',stroke:'var(--surface-1)','stroke-width':2},svg));
+  el('circle',{cx:X(4),cy:Y(DEC*FX),r:4,fill:'var(--surface-1)',stroke:'var(--text-primary)','stroke-width':2},svg);
+  el('text',{x:X(4)+8,y:Y(DEC*FX)+20,'text-anchor':'start',class:'val'},svg,'12월 0.91억 (추정)');
+  const f=v=>v.toFixed(2)+'억';
+  const hit=el('rect',{x:P.l,y:P.t,width:pw,height:ph,fill:'transparent',tabindex:0,'aria-label':'월별 값 보기'},svg);
+  hit.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect();const px=(e.clientX-b.left)/b.width*W;let i=Math.max(0,Math.min(16,Math.round((px-P.l-14)/((pw-28)/16))));
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('visibility','visible');
+    const yr=i<5?'2026년 ':'2027년 ';
+    showTip(e,yr+LAB[i],i<4?[{color:'var(--text-primary)',label:'실적',value:f(act[i])}]:i===4?[{color:'var(--text-primary)',label:'추정',value:f(DEC*FX)}]:SC.map(s=>({color:s.color,label:s.name,value:f(s.v[i-4])})))});
+  hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+  const dt=h('details','',root);h('summary','',dt,'표로 보기');const t=h('table','',dt);const tr=h('tr','',h('thead','',t));
+  ['2027년','정체 (억)','기준 (억)','고성장 (억)','정체 ($)','기준 ($)','고성장 ($)'].forEach(x=>h('th','',tr,x));
+  const tb=h('tbody','',t),o=[SC[2],SC[1],SC[0]];let sum=[0,0,0];
+  for(let i=1;i<=12;i++){const r=h('tr','',tb);h('td','',r,i+'월');o.forEach((s,j)=>{h('td','',r,s.v[i].toFixed(2));sum[j]+=s.v[i]});o.forEach(s=>h('td','',r,usd(s.v[i]/FX)))}
+  const r=h('tr','',tb);h('td','',r,'연간 합계');sum.forEach(x=>h('td','',r,x.toFixed(1)));sum.forEach(x=>h('td','',r,usd(x/FX)));
+}
+
+stacked('v-stack',VENDOR,60000,10000);
+deltaBars('d-total',[{name:'전체',color:C.s1,v:[13019.35,28034.39,31080.52,50667.23]}],0,25000,5000);
+deltaBars('d-vendor',VENDOR,-5000,15000,5000);
+deltaBars('d-team',TEAM,-10000,25000,5000);
+deltaBars('d-family',FAMILY,-5000,10000,5000);
+forecast('fc');
+lines('v-line',VENDOR,20000,5000);
+stacked('t-stack',TEAM,60000,10000);
+ranked('t-rank',TEAM_RANK);
+stacked('m-stack',FAMILY,60000,10000);
+ranked('m-rank',MODEL_RANK);
+
+function fit(){const d=document.querySelector('.deck');const z=Math.min(document.documentElement.clientWidth/1280,(innerHeight-document.querySelector('.bar').offsetHeight)/720);d.style.zoom=z>0?z:1}
+fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>
