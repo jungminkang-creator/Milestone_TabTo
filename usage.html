@@ -57,6 +57,10 @@ html,body{margin:0;background:#000}
 #fc-tiles{grid-template-columns:1fr}
 #fc-tiles .tile{padding:14px 18px}
 #fc-tiles .tile .v{font-size:32px}
+#vfc-tiles{grid-template-columns:1fr}
+#vfc-tiles .tile{padding:12px 16px}
+#vfc-tiles .tile .v{font-size:28px;margin-top:4px}
+#vfc-tiles .tile .d{font-size:12px;margin-top:5px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{position:relative;padding:18px 18px 12px;min-width:0}
 .card h3{font-size:16px;font-weight:700;margin:0}
@@ -109,7 +113,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <h1>2026년 사용량 분석<br>2027년 예측</h1>
     <p class="sub">GIANTSTEP 사내 사용 · 8~11월 확정분 · 단위 USD (콘솔 과금 기준)</p>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>1 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>1 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2026 · Summary</div><h2>요약</h2></div>
@@ -125,7 +129,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="tile est"><div class="l">12월 <b>예상</b> 사용금액</div><div class="v">$65,000</div><div class="w">약 9,100만 원</div><div class="d">전월 대비 <b>+$14,333 (+28%)</b> · 추정</div><div class="d s">12월 1~9일 실적 $18,950 (약 2,653만 원)</div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>2 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>2 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2027 · Forecast</div><h2>2027년 예측</h2></div>
@@ -138,7 +142,20 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="card"><h3>월 결제액 예측과 카드 한도</h3><div class="cs">단위 억 원 · 12월은 9일치로 추정한 값 · 가로선은 카드 한도</div><div id="fc"></div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>3 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>3 / 10</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2027 · Forecast by Vendor</div><h2>2027년 벤더별 예측</h2></div>
+  <div class="body">
+  <div class="fc-grid">
+    <div>
+      <p class="lede">벤더마다 8~12월 추세선을 따로 구하고, 그 증가폭이 절반으로 둔화되는 기준안으로 2027년을 그렸습니다. 기타를 포함한 합계는 전체 기준안(연 17.8억)과 같습니다.</p>
+      <div class="tiles" id="vfc-tiles"></div>
+    </div>
+    <div class="card"><h3>벤더별 월 결제액 추이 (기준안)</h3><div class="cs">단위 억 원 · 실선은 실적, 점선은 예측 · 12월은 9일치를 한 달로 환산한 추정</div><div id="vfc"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>4 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2026 · By Vendor</div><h2>벤더별</h2></div>
@@ -149,7 +166,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="card"><h3>벤더별 월 추이</h3><div class="cs">선 끝 숫자는 11월 금액</div><div id="v-line"></div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>4 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>5 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2026 · By Model</div><h2>모델별</h2></div>
@@ -160,7 +177,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="card"><h3>개별 모델 상위 10개 (8~11월 누계)</h3><div class="cs">같은 모델도 벤더와 방식이 다르면 따로 집계</div><div id="m-rank"></div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>5 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>6 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2026 · Month over Month</div><h2>월별 증감 · 전체와 벤더</h2></div>
@@ -171,7 +188,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="card"><h3>벤더별 증감</h3><div class="cs">월마다 가장 크게 움직인 벤더에 숫자 표시</div><div id="d-vendor"></div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>6 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>7 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">2026 · Month over Month</div><h2>월별 증감 · 팀과 모델군</h2></div>
@@ -182,7 +199,18 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <div class="card"><h3>모델군별 증감</h3><div class="cs">월마다 가장 크게 움직인 모델군에 숫자 표시</div><div id="d-family"></div></div>
   </div>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>7 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>8 / 10</span></div>
+</section>
+<section class="slide ">
+  <div class="sec"><div class="eyebrow">2026 · By Team</div><h2>팀별</h2></div>
+  <div class="body">
+  <p class="lede">영상제작1본부와 AI사업부가 80%를 씁니다. CP본부는 10월 한 달만 $10.9K로 튀었습니다.</p>
+  <div class="row">
+    <div class="card"><h3>월별 사용금액과 팀 구성</h3><div class="cs">막대 위 숫자는 월 합계</div><div id="t-stack"></div></div>
+    <div class="card"><h3>팀별 8~11월 누계</h3><div class="cs">큰 순서, 소액 4개 팀은 기타로 묶음</div><div id="t-rank"></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>9 / 10</span></div>
 </section>
 <section class="slide ">
   <div class="sec"><div class="eyebrow">Notes</div><h2>출처와 한계</h2></div>
@@ -194,18 +222,7 @@ th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-pri
     <li><b>예측</b><span>확정 4개월과 12월 추정만으로 만든 것이라 오차가 큽니다. 외부 고객 사용분과 프로젝트가 몰리는 달의 변동은 들어 있지 않습니다.</span></li>
   </ul>
   </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>8 / 9</span></div>
-</section>
-<section class="slide ">
-  <div class="sec"><div class="eyebrow">2026 · By Team</div><h2>팀별</h2></div>
-  <div class="body">
-  <p class="lede">영상제작1본부와 AI사업부가 80%를 씁니다. CP본부는 10월 한 달만 $10.9K로 튀었습니다.</p>
-  <div class="row">
-    <div class="card"><h3>월별 사용금액과 팀 구성</h3><div class="cs">막대 위 숫자는 월 합계</div><div id="t-stack"></div></div>
-    <div class="card"><h3>팀별 8~11월 누계</h3><div class="cs">큰 순서, 소액 4개 팀은 기타로 묶음</div><div id="t-rank"></div></div>
-  </div>
-  </div>
-  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>9 / 9</span></div>
+  <div class="foot"><span>TabTo · 2026 사용량 분석</span><span>10 / 10</span></div>
 </section>
 </div>
 <div class="tip" id="tip"></div>
@@ -421,6 +438,58 @@ ranked('t-rank',TEAM_RANK);
 stacked('m-stack',FAMILY,60000,10000);
 ranked('m-rank',MODEL_RANK);
 
+function vforecast(id){
+  const root=document.getElementById(id);
+  const FX=1400/1e8,K=.5;
+  const LAB=['8월','9월','10월','11월','12월','1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  const V=[
+    {name:'BytePlus',color:C.s2,a:[4100.65,12266.69,9924.83,18747.82,36700],note:'12월 9일 만에 약 $10.7K로 11월의 두 배 속도. 증가폭이 가장 큼'},
+    {name:'fal',color:C.s1,a:[8844.34,13890.50,17402.69,16684.25,21950],note:'월 약 $2.9K씩 완만하게 증가. 달마다 흔들림이 가장 작음'},
+    {name:'Higgsfield',color:C.s3,a:[0,1223.63,3266.87,14858.41,6000],note:'11월 $14.9K에서 12월 약 $6K로 감소 예상. 프로젝트에 따라 출렁임'},
+    {name:'기타 10곳',color:C.o,a:[74.36,653.57,486.13,376.75,350],note:''}
+  ];
+  V.forEach(s=>{s.sl=(-2*s.a[0]-s.a[1]+s.a[3]+2*s.a[4])/10;
+    s.p=s.a.concat(Array.from({length:12},(_,i)=>s.a[4]+s.sl*K*(i+1))).map(x=>x*FX);
+    s.yr=s.p.slice(5).reduce((a,b)=>a+b,0);s.lo=12*s.a[4]*FX;s.hi=Array.from({length:12},(_,i)=>s.a[4]+s.sl*(i+1)).reduce((a,b)=>a+b,0)*FX;});
+  const TOT=V.reduce((a,s)=>a+s.yr,0);
+  const tiles=document.getElementById('vfc-tiles');
+  V.slice(0,3).forEach(s=>{const t=h('div','tile',tiles);
+    const l=h('div','l',t);const k=h('i','lk',l);k.style.background=s.color;k.style.marginRight='6px';k.style.verticalAlign='middle';l.appendChild(document.createTextNode(s.name+' · 2027년 연간 (기준)'));
+    h('div','v',t,s.yr.toFixed(1)+'억 원');
+    h('div','d',t,'범위 '+s.lo.toFixed(1)+'~'+s.hi.toFixed(1)+'억 · 전체의 '+Math.round(s.yr/TOT*100)+'% · 월 +$'+(s.sl/1000).toFixed(1)+'K 추세');
+    h('div','d',t,s.note);});
+  legend(root,V,true);
+  const W=720,H=340,P={l:44,r:96,t:22,b:44},max=1.2;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'벤더별 2027년 월 결제액 예측 선 차트'},null);root.appendChild(svg);
+  const ph=H-P.t-P.b,pw=W-P.l-P.r,X=i=>P.l+14+(pw-28)*i/16,Y=v=>P.t+ph*(1-v/max);
+  for(let k=0;k<=6;k++){const t=k*.2;
+    el('line',{x1:P.l,x2:W-P.r,y1:Y(t),y2:Y(t),stroke:k===0?'var(--axis)':'var(--grid)','stroke-width':1},svg);
+    el('text',{x:P.l-8,y:Y(t)+4,'text-anchor':'end'},svg,k===0?'0':t.toFixed(1)+'억');}
+  LAB.forEach((m,i)=>el('text',{x:X(i),y:H-P.b+17,'text-anchor':'middle'},svg,m));
+  el('text',{x:X(0),y:H-P.b+33,'text-anchor':'middle'},svg,'2026년');el('text',{x:X(5),y:H-P.b+33,'text-anchor':'middle'},svg,'2027년');
+  el('line',{x1:(X(4)+X(5))/2,x2:(X(4)+X(5))/2,y1:P.t,y2:H-P.b,stroke:'var(--grid)','stroke-width':1},svg);
+  const cross=el('line',{y1:P.t,y2:H-P.b,stroke:'var(--axis)','stroke-width':1,visibility:'hidden'},svg);
+  const d=(arr,o)=>arr.map((v,i)=>(i?'L':'M')+X(i+o)+','+Y(v)).join('');
+  V.forEach(s=>{
+    el('path',{d:d(s.p.slice(0,5),0),fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    el('path',{d:d(s.p.slice(4),4),fill:'none',stroke:s.color,'stroke-width':2,'stroke-dasharray':'5 4','stroke-linecap':'round'},svg);
+    s.p.slice(0,4).forEach((v,i)=>el('circle',{cx:X(i),cy:Y(v),r:3.5,fill:s.color,stroke:'var(--surface-1)','stroke-width':2},svg));
+    el('circle',{cx:X(4),cy:Y(s.p[4]),r:3.5,fill:'var(--surface-1)',stroke:s.color,'stroke-width':2},svg);
+    el('circle',{cx:X(16),cy:Y(s.p[16]),r:4,fill:s.color,stroke:'var(--surface-1)','stroke-width':2},svg);
+    el('text',{x:X(16)+10,y:Y(s.p[16])+4,class:'val'},svg,s.p[16].toFixed(2)+'억');el('text',{x:X(16)+52,y:Y(s.p[16])+4},svg,s.name.split(' ')[0]);});
+  const f=v=>v.toFixed(2)+'억';
+  const hit=el('rect',{x:P.l,y:P.t,width:pw,height:ph,fill:'transparent',tabindex:0,'aria-label':'월별 값 보기'},svg);
+  hit.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect();const px=(e.clientX-b.left)/b.width*W;let i=Math.max(0,Math.min(16,Math.round((px-P.l-14)/((pw-28)/16))));
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('visibility','visible');
+    showTip(e,(i<5?'2026년 ':'2027년 ')+LAB[i]+(i<4?' · 실적':i===4?' · 추정':' · 예측'),V.map(s=>({color:s.color,label:s.name,value:f(s.p[i])})).concat([{label:'합계',value:f(V.reduce((a,s)=>a+s.p[i],0))}]))});
+  hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+  const dt=h('details','',root);h('summary','',dt,'표로 보기');const t=h('table','',dt);const tr=h('tr','',h('thead','',t));
+  ['2027년'].concat(V.map(s=>s.name+' (억)'),['합계 (억)']).forEach(x=>h('th','',tr,x));
+  const tb=h('tbody','',t);
+  for(let i=5;i<=16;i++){const r=h('tr','',tb);h('td','',r,LAB[i]);V.forEach(s=>h('td','',r,s.p[i].toFixed(2)));h('td','',r,V.reduce((a,s)=>a+s.p[i],0).toFixed(2))}
+  [['연간 · 기준','yr'],['연간 · 정체','lo'],['연간 · 고성장','hi']].forEach(([n,k])=>{const r=h('tr','',tb);h('td','',r,n);V.forEach(s=>h('td','',r,s[k].toFixed(1)));h('td','',r,V.reduce((a,s)=>a+s[k],0).toFixed(1))});
+}
+vforecast('vfc');
 function fit(){const d=document.querySelector('.deck');const z=Math.min(document.documentElement.clientWidth/1280,(innerHeight-document.querySelector('.bar').offsetHeight)/720);d.style.zoom=z>0?z:1}
 fit();addEventListener('resize',fit);
 </script>
