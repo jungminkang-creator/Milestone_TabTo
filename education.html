@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabTo 2027 교육시장 진입 · 리서치와 마일스톤</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+.viz-root{
+  color-scheme:dark;
+  --brand:#f34d1b;
+  --page:#000000; --surface-1:#000000; --text-primary:#f5f4ef; --text-secondary:#a3a3aa;
+  --grid:#232327; --axis:#55555d; --border:#2e2e33;
+  --series-1:#f34d1b; --series-2:#3b8ff0; --series-3:#00b894; --series-4:#cf8e00; --series-5:#dc6096;
+  --font-sans:"Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR","Malgun Gothic",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --font-display:"Outfit","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+.viz-root{background:var(--page);color:var(--text-primary);font-family:var(--font-sans);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--brand);color:#fff}
+.deck{width:1280px;margin:0 auto}
+.slide{position:relative;width:1280px;height:720px;background:#000;padding:40px 56px 44px;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--border)}
+.slide .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:56px;right:56px;bottom:16px;display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);font-family:var(--font-display);letter-spacing:.06em}
+.brand{font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing:-0.01em}
+.cover hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:24px 0 0;width:100%}
+.cover h1{font-size:64px;line-height:1.12;margin:16px 0 20px;font-weight:700;letter-spacing:-0.02em}
+.cover .sub{color:var(--text-secondary);font-size:19px;margin:0}
+.cover .eyebrow{font-size:15px}
+.eyebrow{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.sec{position:relative;margin:0 0 16px;padding-bottom:12px;border-bottom:2px solid var(--text-primary)}
+.sec h2{font-size:32px;margin:4px 0 0;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
+.ev{position:absolute;right:0;bottom:14px;display:flex;gap:6px}
+.ev span{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid var(--axis);color:var(--text-secondary);white-space:nowrap}
+.ev .o{border-color:var(--series-3);color:var(--series-3)}
+.ev .p{border-color:var(--series-2);color:var(--series-2)}
+.ev .v{border-color:var(--series-4);color:var(--series-4)}
+.ev .e{border-color:var(--series-1);color:var(--series-1)}
+.ev .i{border-color:var(--series-5);color:var(--series-5)}
+.lede{color:var(--text-secondary);font-size:16px;margin:0 0 14px;line-height:1.6}
+.lede b{color:var(--text-primary)}
+.tiles{display:grid;gap:12px}
+.tile,.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px}
+.tile{padding:18px 20px;min-width:0}
+.tile .l{font-size:13px;color:var(--text-secondary);font-weight:500}
+.tile .v{font-family:var(--font-display);font-size:34px;font-weight:700;margin-top:6px;letter-spacing:-0.02em;line-height:1.1}
+.tile .d{font-size:13px;color:var(--text-secondary);margin-top:8px;line-height:1.5}
+.tile .d b{color:var(--brand);font-weight:700}
+.tile.hot .v{color:var(--brand)}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k3{grid-template-columns:repeat(3,1fr)}
+.k5{grid-template-columns:repeat(5,1fr)}
+.card{position:relative;padding:18px 20px 14px;min-width:0}
+.card h3{font-size:17px;font-weight:700;margin:0}
+.card .cs{font-size:13px;color:var(--text-secondary);margin:3px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.big{font-size:30px;line-height:1.45;font-weight:700;letter-spacing:-0.02em;margin:0 0 24px}
+.big b{color:var(--brand)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.t{font-size:14.5px;margin:0}
+table.t th,table.t td{padding:9px 10px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top;line-height:1.45}
+table.t th{color:var(--text-primary);font-weight:600;border-top:1px solid var(--text-primary);border-bottom:1px solid var(--text-primary);white-space:nowrap}
+table.t td small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px}
+table.t td b{color:var(--brand)}
+table.t tr.pick td{background:rgba(243,77,27,.12)}
+table.t tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+table.t td.c,table.t th.c{text-align:center}
+.pts{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.55}
+.pts li{padding:9px 0;border-bottom:1px solid var(--border)}
+.pts li:last-child{border-bottom:0}
+.pts li span{color:var(--text-secondary)}
+.pts li b{color:var(--text-primary)}
+.pts li b.o{color:var(--brand)}
+.gap{margin-top:14px;font-size:14.5px;color:var(--text-secondary);line-height:1.55}
+.gap b{color:var(--brand)}
+.src{position:absolute;left:56px;right:56px;bottom:34px;font-size:10.5px;color:#6f6f78;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;gap:6px;margin:6px 0 18px}
+.fb{border:1px solid var(--axis);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fb.res{border:2px solid var(--brand);background:rgba(243,77,27,.10)}
+.fb .n{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.1em}
+.fb .h{font-size:22px;font-weight:700}
+.fb .s{font-size:13.5px;color:var(--text-secondary);line-height:1.55}
+.fo{display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--text-secondary)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#141417;border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap}
+.pill.ok{color:var(--series-3);border-color:rgba(0,184,148,.5)}
+.pill.no{color:var(--brand);border-color:rgba(243,77,27,.5)}
+.pill.mid{color:var(--series-4);border-color:rgba(207,142,0,.5)}
+.pri{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px}
+.pri.p0{background:var(--brand);color:#fff}
+.pri.p1{background:#2a2a30;color:var(--text-primary);border:1px solid var(--axis)}
+.pri.p2{background:transparent;color:var(--text-secondary);border:1px solid var(--border)}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stage .card{padding:20px 22px}
+.stage .card .no{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--brand)}
+.stage .card h3{font-size:21px;margin:6px 0 4px}
+.stage .card.now{border:2px solid var(--brand);background:rgba(243,77,27,.07)}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cal .m{border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0}
+.cal .m .mh{font-family:var(--font-display);font-size:20px;font-weight:700}
+.cal .m .mh small{font-size:12px;color:var(--text-secondary);font-weight:500;margin-left:6px}
+.cal .m.hot{border-color:var(--brand);background:rgba(243,77,27,.08)}
+.cal .m .mo{font-size:12.5px;color:var(--text-secondary);margin-top:8px;line-height:1.5}
+.cal .m .ma{font-size:12.5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);line-height:1.5}
+.cal .m .ma b{color:var(--brand)}
+.gantt{display:grid;grid-template-columns:200px repeat(13,1fr);font-size:12.5px;row-gap:5px}
+.gantt .hd{font-family:var(--font-display);font-size:11.5px;color:var(--text-secondary);text-align:center;padding-bottom:6px;border-bottom:1px solid var(--axis)}
+.gantt .hd.now{color:var(--brand);font-weight:700}
+.gantt .grp{grid-column:1/-1;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--text-secondary);margin-top:6px;padding-bottom:2px;border-bottom:1px solid var(--border)}
+table.t.chk td,table.t.chk th{padding:6px 8px}
+.gantt .nm{padding:3px 8px 3px 0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt .nm small{color:var(--text-secondary);font-size:11px;margin-left:4px}
+.gantt .br{height:20px;align-self:center;border-radius:5px;font-size:11px;font-weight:600;color:#0a0a0b;display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden}
+.gantt .br.c1{background:var(--series-1);color:#fff}
+.gantt .br.c2{background:var(--series-2);color:#fff}
+.gantt .br.c3{background:var(--series-3)}
+.gantt .br.c4{background:var(--series-4)}
+.gantt .br.c5{background:var(--series-5);color:#fff}
+.gantt .ms{align-self:center;justify-self:start;font-size:11px;font-weight:700;color:var(--brand);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--text-secondary);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.pdf{font:600 13px var(--font-sans);color:#fff;background:var(--brand);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.pdf:hover,.pdf:focus-visible{filter:brightness(1.1)}
+.lanes{display:grid;grid-template-columns:170px 1fr 36px 1fr 36px 1fr;gap:10px 6px;align-items:stretch}
+.lanes .lh{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--text-secondary);letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid var(--axis)}
+.lanes .who{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--series-3);padding-left:14px}
+.lanes .who.stu{border-left-color:var(--brand)}
+.lanes .who.uni{border-left-color:var(--series-2)}
+.lanes .who .wt{font-size:20px;font-weight:700}
+.lanes .who .ws{font-size:13px;color:var(--text-secondary);margin-top:4px}
+.lanes .fb{padding:11px 16px}
+.lanes .fb .h{font-size:18px}
+.fb.skip{border-style:dashed;border-color:var(--border);opacity:.6}
+@page{size:1280px 720px;margin:0}
+@media print{.bar{display:none !important}.slide{break-after:page;border:0}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="bar"><span>TabTo · 2027 교육시장 진입 리서치·마일스톤 · 2026.12.14 기준</span><button type="button" class="pdf" onclick="window.print()">PDF 다운로드</button></div>
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="brand">TabTo</div><hr>
+  <div class="body">
+    <div class="eyebrow">PM · 리서치 보고 · 2026.12.14 기준</div>
+    <h1>2027 교육시장 진입<br>리서치와 마일스톤</h1>
+    <p class="sub">학교는 어떻게 사나 → 돈은 어디서 언제 나오나 → 경쟁사는 어떻게 파나 → TabTo 전략과 마일스톤</p>
+    <p class="sub" style="margin-top:28px;font-size:14px">근거 표시 &nbsp;<span class="pill ok">공식</span> 정부·공공 원문 &nbsp;<span class="pill" style="color:var(--series-2);border-color:rgba(59,143,240,.5)">언론</span> 기사 &nbsp;<span class="pill mid">업체 주장</span> 회사 홈페이지 &nbsp;<span class="pill no">추정</span> 우리 판단 &nbsp;<span class="pill" style="color:var(--series-5);border-color:rgba(220,96,150,.5)">내부</span> 사내 정보</p>
+  </div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>1 / 19</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Summary</div><h2>핵심 결론: 성인 시장 먼저, 미성년자 학생은 성과를 본 뒤</h2><div class="ev"><span class="o">공식</span><span class="p">언론</span><span class="e">추정</span></div></div>
+  <div class="body">
+  <p class="big">교육 기관에 팔려면 영업보다 <b>서류</b>가 먼저입니다.<br>S2B 등록 · B2B 청구 · 개인정보 처리방침을 <b>2027년 2월</b>까지 끝내고<br>대학·훈련기관·교사(성인) 시장부터 엽니다. 학생 계정은 <b>6월</b>에 판단합니다.</p>
+  <div class="tiles k4">
+    <div class="tile hot"><div class="l">준비 마감</div><div class="v">2027.02</div><div class="d">S2B·청구·처리방침. 에듀집은 학생 계정용이라 6월 <b>(추정)</b></div></div>
+    <div class="tile"><div class="l">대학 AI 기본교육과정</div><div class="v">3억/교</div><div class="d">선정 20개교, 2차 연도 2027.3~2028.2 (공식)</div></div>
+    <div class="tile"><div class="l">AI 중점학교</div><div class="v">1,500교</div><div class="d">2026년 1,141교·특교 385억 → 2027년 확대 (언론)</div></div>
+    <div class="tile"><div class="l">학교 1인 견적 한도</div><div class="v">2천만</div><div class="d">추정가격 이하면 업체 1곳 견적으로 계약 (S2B FAQ)</div></div>
+  </div>
+  </div>
+  <div class="src">출처: 교육부 보도자료(2025-12-29) · 한국대학교육협의회 대학 AI 기본교육과정 추진계획 · Tech42(2026-07-29) · S2B 공급업체 FAQ</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>2 / 19</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 1 · How Schools Buy</div><h2>학교 구매는 누가 쓰느냐에 따라 길이 다릅니다</h2><div class="ev"><span class="o">공식</span><span class="e">TabTo 적용은 추정</span></div></div>
+  <div class="body">
+  <div class="lanes">
+    <div></div>
+    <div class="lh">① 에듀집</div><div></div><div class="lh">② 학교운영위원회</div><div></div><div class="lh">③ 학교장터 S2B</div>
+
+    <div class="who"><div class="wt">초중고 교사만</div><div class="ws">학생 개인정보 없음</div></div>
+    <div class="fb skip"><div class="h">필요 없음</div><div class="s">등록해 두면 신뢰도가 오르는 정도</div></div>
+    <div class="fo">→</div>
+    <div class="fb skip"><div class="h">심의 대상 아님</div><div class="s">교육부: 학생 개인정보 없이 쓰는 SW는 해당하지 않음</div></div>
+    <div class="fo">→</div>
+    <div class="fb res"><div class="h">바로 구매</div><div class="s">견적 → 계약 → 세금계산서·검수 후 정산</div></div>
+
+    <div class="who stu"><div class="wt">초중고 학생도</div><div class="ws">미성년자 · 만 14세 미만은 보호자 동의 필요</div></div>
+    <div class="fb"><div class="h">증빙 받기</div><div class="s">회사가 개인정보 필수기준 증빙을 올리고, 교사가 내려받음. 결제 기능 없음</div></div>
+    <div class="fo">→</div>
+    <div class="fb"><div class="h">심의·승인</div><div class="s">교사가 증빙으로 "수업에 써도 되나" 안건을 올림. 자주 쓰는 SW는 일괄 상정 가능</div></div>
+    <div class="fo">→</div>
+    <div class="fb res"><div class="h">구매</div><div class="s">승인 후 행정실이 견적·계약</div></div>
+
+    <div class="who uni"><div class="wt">대학생</div><div class="ws">초·중등교육법 대상 아님 · 대부분 성인</div></div>
+    <div class="fb skip"><div class="h">해당 없음</div><div class="s">초중고 전용 절차</div></div>
+    <div class="fo">→</div>
+    <div class="fb skip"><div class="h">학운위 없음</div><div class="s">대학 자체 구매 규정만 따름</div></div>
+    <div class="fo">→</div>
+    <div class="fb res"><div class="h">바로 계약</div><div class="s">S2B 또는 일반 계약 (공동구독·사업단)</div></div>
+  </div>
+  <ul class="pts" style="margin-top:14px">
+    <li><b class="o">학교 밖 판매</b> &nbsp;<span>대학·훈련기관도 세 단계와 무관. 견적서와 세금계산서로 일반 계약</span></li>
+    <li><b class="o">에듀집은 의무인가</b> &nbsp;<span>법이 요구하는 건 기준 준수와 학운위 승인. 에듀집은 교육부가 정한 공식 증빙 게시판이라 학생용이면 사실상 필요</span></li>
+    <li><b class="o">변수</b> &nbsp;<span>2026-03-04 "검증된 SW는 학운위 심의 면제" 개정안 발의. 통과 여부는 미확인 (언론)</span></li>
+  </ul>
+  </div>
+  <div class="src">출처: 교육부 보도자료 「학습지원 소프트웨어 선정 기준」(2025-12-29) · edzip.kr/learning-sw (2026-12-14 직접 확인) · 한국교육신문 「SW심의 완화법 추진」(2026-03-05)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>3 / 19</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 1 · Edzip</div><h2>에듀집: 학운위로 가는 증빙 창구</h2><div class="ev"><span class="o">공식 · 직접 조회</span></div></div>
+  <div class="body">
+  <div class="two" style="grid-template-columns:1fr 1.15fr">
+    <div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+        <div class="tile hot"><div class="l">등록된 학습지원 SW</div><div class="v">2,190건</div><div class="d">2026-12-14 07시 기준</div></div>
+        <div class="tile"><div class="l">운영 · 문의</div><div class="v" style="font-size:22px">건국대 · KERIS</div><div class="d">운영센터 건국대학교, 문의처 교육부·KERIS 교수학습지원부</div></div>
+      </div>
+      <ul class="pts">
+        <li><b>확인 상태 4단계</b><br><span>확인완료 · 보완요청 · 확인중 · 미충족. 공급자가 체크리스트 전 항목을 '충족' 또는 '해당없음'으로 표시하고 증빙을 붙여야 '확인완료'</span></li>
+        <li><b>캐럿 표현과의 차이</b><br><span>캐럿은 "에듀테크 전용 조달 플랫폼"이라 부르지만, 실제 화면은 증빙 게시판과 기업 페이지(admin.edzip.kr)</span></li>
+      </ul>
+    </div>
+    <div class="card"><h3>경쟁사는 이미 '확인완료'</h3><div class="cs">에듀집 필수기준 점검결과 검색 · 2026-12-14</div>
+      <table class="t">
+        <thead><tr><th>제품</th><th>공급자</th><th>구분</th><th class="c">상태</th><th>작성일</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td>캐럿AI</td><td>패러닷</td><td>민간(국산)</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.03.31</td></tr>
+          <tr><td>미리캔버스</td><td>미리디</td><td>민간(국산)</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.02.21</td></tr>
+          <tr><td>망고보드</td><td>리아모어소프트</td><td>민간(국산)</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.02.12</td></tr>
+          <tr><td>캔바</td><td>캔바 코리아</td><td>민간(외산)</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.01.29</td></tr>
+          <tr><td>뤼튼</td><td>뤼튼테크놀로지스</td><td>민간(국산)</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.03.01</td></tr>
+          <tr><td>하이러닝_미리캔버스</td><td>경기교육청</td><td>공공</td><td class="c"><span class="pill ok">확인완료</span></td><td>2026.03.01</td></tr>
+        </tbody>
+      </table>
+      <p class="gap" style="margin-top:10px">대부분 <b>신학기 직전(1~3월)</b>에 등록을 마쳤습니다. 공급사 가입 요건·수수료는 미확인.</p>
+    </div>
+  </div>
+  </div>
+  <div class="src">출처: edzip.kr/learning-sw 검색 결과·하단 운영 정보 (2026-12-14 직접 조회)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>4 / 19</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 1 · Channels</div><h2>조달 채널 4곳 비교</h2><div class="ev"><span class="o">공식</span><span class="e">우선순위는 추정</span></div></div>
+  <div class="body">
+  <table class="t">
+    <thead><tr><th>채널</th><th>역할</th><th>등록 방법</th><th>기간·비용</th><th>누가 사나</th><th class="c">TabTo</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td><b>학교장터 S2B</b><small>교직원공제회</small></td><td>학교 구매·계약 기본 경로</td><td>공급업체 가입(사업자등록증·인감·통장 이미지) + 범용 공동인증서, 상품 등록요청 → 담당자 점검</td><td>승인 약 3영업일<small>판매 수수료 미확인</small></td><td>초중고, 대학, 교육청</td><td class="c"><span class="pri p0">P0</span></td></tr>
+      <tr><td><b>에듀집</b><small>건국대 운영 · KERIS</small></td><td>필수기준 증빙 게시 (학운위용)</td><td>기업 페이지에서 제품·체크리스트·증빙 등록 → 확인완료</td><td>가입 요건·비용 미확인</td><td>교사(심의 자료용)<small>학생 계정을 열 때만 사실상 필요</small></td><td class="c"><span class="pri p1">P1</span></td></tr>
+      <tr><td><b>나라장터</b><small>조달청</small></td><td>입찰참가자격 (캐럿 표기 수준)</td><td>조달업체 등록 → 입찰참가자격 신청</td><td>무료 · 처리 약 1일</td><td>공공기관, 대학 입찰</td><td class="c"><span class="pri p1">P1</span></td></tr>
+      <tr><td><b>디지털서비스몰</b><small>조달청 · NIA 심사</small></td><td>공공기관이 SaaS를 바로 계약</td><td>이용지원시스템 심사 → 선정 → 카탈로그계약. 학교 교육목적 확약서(별지 제6호)+증빙 시 CSAP 제출 면제</td><td>매월 25일 기준 서류 완비 건이 다음 달 심사<small>SaaS 가용률 99.5% 이상</small></td><td>교육청, 대학, 공공기관<small>5천만 원 초과 대형 계약용</small></td><td class="c"><span class="pri p1">P1</span></td></tr>
+    </tbody>
+  </table>
+  <p class="gap">2천만 원을 넘으면 2인 이상 견적으로 공개 경쟁이 되므로 <b>학교용 규격서 예시와 리셀러 정책</b>이 필요합니다. 교육목적 확약으로 CSAP를 면제받으면 <b>학교 교육용으로만</b> 묶이고, 일반 공공기관 판매에는 CSAP가 따로 필요합니다.</p>
+  </div>
+  <div class="src">출처: S2B 공급업체 FAQ (직접 확인) · digitalmarket.kr 심사·선정절차 · 정부24 나라장터 경쟁입찰참가자격 등록 · edzip.kr</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>5 / 19</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 1 · Requirements</div><h2>필수기준 5개와 TabTo가 할 일</h2><div class="ev"><span class="o">기준은 공식</span><span class="i">TabTo 현황은 내부</span></div></div>
+  <div class="body">
+  <table class="t">
+    <thead><tr><th style="width:250px">필수기준 (교육부·개인정보위)</th><th>TabTo에서 걸리는 지점</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>① 최소 처리 원칙</td><td>학생이 올리는 얼굴·사진 이미지, 생성 결과물 보관</td><td>교육용 수집 항목·보유기간 명시, 학생 업로드 이미지 처리 기준</td></tr>
+      <tr><td>② 안전조치 의무</td><td>계정·결과물 접근 권한, 로그</td><td>접근권한 최소화, 정기 취약점 점검 근거 문서</td></tr>
+      <tr><td>③ 열람·정정·삭제·처리정지 절차</td><td>탈퇴·파기 흐름이 일반 회원 기준</td><td>기관 계정 일괄 파기, 요청 처리 절차</td></tr>
+      <tr class="pick"><td>④ 만 14세 미만 아동 보호</td><td>법정대리인 동의 흐름 없음</td><td><b>보호자 동의 절차</b> (기관 일괄 발급 시 학교 경유 방식 포함)</td></tr>
+      <tr class="pick"><td>⑤ 보호책임자·제3자 제공·위탁</td><td>해외 모델 업체(BytePlus·fal)로 프롬프트·이미지 전송</td><td><b>처리 위탁·국외 이전 명시</b>, 위탁 계약서 양식</td></tr>
+    </tbody>
+  </table>
+  <p class="gap">개인정보보호위원회도 2026-11-25 「에듀테크 사업자 6대 보호수칙」을 냈습니다(아동 법정대리인 동의, 수탁자 공개·감독, 파기, 접근권한 최소화 등). 국외 이전 공개는 숨길 약점이 아니라 <b>미리 정리해 보여줄 영업 자료</b>입니다.</p>
+  </div>
+  <div class="src">출처: 교육부 보도자료(2025-12-29) 필수기준 5개 · edzip.kr "필수 기준은 개인정보 보호법상 반드시 준수해야 하는 사항" · 뉴스서울(개인정보위 6대 수칙 보도) · 사내 정보</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>6 / 19</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 1 · Contract &amp; Billing</div><h2>금액 기준과 결제: 지금 결제 구조와 맞지 않습니다</h2><div class="ev"><span class="o">공식</span><span class="i">내부</span></div></div>
+  <div class="body">
+  <div class="tiles k3" style="margin-bottom:14px">
+    <div class="tile hot"><div class="l">1인 견적 수의계약</div><div class="v">2천만 원 이하</div><div class="d">추정가격(부가세 제외) 기준. 업체 1곳 견적으로 계약</div></div>
+    <div class="tile"><div class="l">2인 이상 견적 수의계약</div><div class="v">5천만 원 이하</div><div class="d">물품·용역. 안내공고 3~5일, 특정 업체 지명 불가</div></div>
+    <div class="tile"><div class="l">그 이상</div><div class="v">입찰</div><div class="d">S2B 또는 나라장터 입찰. 교육청 지침별로 기준 다름</div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>학교가 원하는 결제</h3><div class="cs">S2B FAQ · 미리캔버스·캐럿·스쿨오더 안내</div>
+      <ul class="pts"><li><b>견적서·사업자등록증</b> <span>품의용으로 먼저 필요</span></li><li><b>전자세금계산서 + 계좌이체</b> <span>카드도 가능하나 학교는 해외 개인카드 결제를 피함</span></li><li><b>검수 후 후불 정산</b> <span>계약 기간 단위로 선결제·기간제 계약</span></li></ul></div>
+    <div class="card"><h3>TabTo 현재</h3><div class="cs">사내 정보</div>
+      <ul class="pts"><li><b>토스페이먼츠 카드 중심</b> <span>가상계좌 없음</span></li><li><b>월 크레딧 이월 없음</b> <span>학교 회계의 기간제 계약과 충돌</span></li><li><b class="o">→ PG 밖에 B2B 청구 흐름을 따로 만들어야 함</b> <span>"이월 없음"은 "계약 기간 내 자유 소진"으로 재포장</span></li></ul></div>
+  </div>
+  </div>
+  <div class="src">출처: S2B FAQ 「1인 견적서 제출 가능 수의계약」「2인 이상 견적서 제출 수의계약」(직접 확인) · edu.miricanvas.com · carat.im/b2b/bulk-supply · 사내 정보</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>7 / 19</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 2 · 2027 Budget</div><h2>2027 예산: 새 AI 돈은 대학·성인 쪽에 몰렸습니다</h2><div class="ev"><span class="p">언론</span></div></div>
+  <div class="body">
+  <div class="tiles k5" style="margin-bottom:14px">
+    <div class="tile hot"><div class="l">2027 교육부 예산</div><div class="v">119.2조</div><div class="d">119조2,288억. 2026-12-02 국회 의결</div></div>
+    <div class="tile"><div class="l">AI 공동구독 (신규)</div><div class="v">200억</div><div class="d">대학생 대상. 국고 199.6억 · 1인당 약 9천 원</div></div>
+    <div class="tile"><div class="l">AI 재도약대학</div><div class="v">1,200억</div><div class="d">성인 대상 AI 과정</div></div>
+    <div class="tile"><div class="l">AI 중점학교 특교 (2026)</div><div class="v">385억</div><div class="d">1,141교 · 학교당 평균 약 3,400만</div></div>
+    <div class="tile"><div class="l">세종교육청 (2027안)</div><div class="v">230억</div><div class="d">AI 교수학습 통합플랫폼·분석체계</div></div>
+  </div>
+  <ul class="pts">
+    <li><b class="o">AI 디지털교과서 이후</b> &nbsp;<span>교육자료로 지위가 바뀌며 학교장 재량 선택이 됨. 정부 단일 플랫폼 구독 대신 학교 재량 구매·교육청 묶음·특교로 흩어짐 (언론 · 해석은 추정)</span></li>
+    <li><b class="o">후발 주자에게는</b> &nbsp;<span>대형 계약 하나보다 작은 B2B 계약 여러 개가 생기는 구조라 오히려 유리 (추정)</span></li>
+    <li><b class="o">대학 AI 기본교육과정</b> &nbsp;<span>선정 20개교에 학교당 연 3억(총 60억). 비공학계열 AI 소단위 전공(예: 예체능-이미지 데이터)과 교수 생성형 AI 연수가 필수 과제 (공식)</span></li>
+    <li><b class="o">못 찾은 것</b> &nbsp;<span>2027 초중고 AI 세부 예산(중점학교 특교), RISE의 AI 도구 지출 규모</span></li>
+  </ul>
+  </div>
+  <div class="src">출처: 한국교육신문(2026-12-03, 2026-12-09) · Tech42(2026-07-29) · 더팩트(2026-11-10) · 경향신문(2025-08-04)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>8 / 19</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 2 · Buyers</div><h2>수요처 4곳: 누가, 언제, 얼마나</h2><div class="ev"><span class="p">언론</span><span class="e">적합도는 추정</span></div></div>
+  <div class="body">
+  <table class="t">
+    <thead><tr><th>수요처</th><th>규모</th><th>누가 사나</th><th>시기</th><th>TabTo 적합도</th></tr></thead>
+    <tbody>
+      <tr><td><b>대학생 AI 공동구독</b></td><td>국고 199.6억 + 대학 분담<small>203곳 중 167곳 참여 의사. 146곳이 이미 자체 구독, 평균 1.33억</small></td><td>대학 협의체가 사학진흥재단(지원기관)과 공동 협상</td><td>12월 공고 → 1~2월 협상 → 3월</td><td><span class="pill no">낮음</span><small>1인당 약 9천 원, 업체 공개 모집 없음 → 본계약 어려움</small></td></tr>
+      <tr class="pick"><td><b>대학 AI 기본교육과정</b></td><td>20개교 × 연 3억<small>2차 연도 2027.3~2028.2</small></td><td>대학 전담기구(교수학습개발센터 등)·지정 학과</td><td>1~2월 제안 · 3월 2차 연도</td><td><span class="pill ok">높음</span><small>SW 구독료 집행 가능 여부는 지침 확인 필요</small></td></tr>
+      <tr><td><b>AI 중점학교</b></td><td>2026 1,141교 · 385억 → 2027 1,500교</td><td>학교 (학운위 → S2B)</td><td>3월 특교 교부</td><td><span class="pill ok">높음</span><small>학교당 예산 안에서 도구 구독 일부</small></td></tr>
+      <tr><td><b>교육청 플랫폼 묶음</b></td><td>인천: 교원 약 3만 명 통합 계정 (체더스 2년 연속)</td><td>총판(체더스 등)이 여러 도구를 묶어 수주</td><td>7월·12월 사업</td><td><span class="pill mid">중간</span><small>총판 라인업 편입 필요. SSO 요구 가능성</small></td></tr>
+    </tbody>
+  </table>
+  <p class="gap">그 밖의 B2B: 문체부 AI 특화 창작자 양성(2026년 45억·900명), KDT 'AI 캠퍼스' 등 훈련기관.</p>
+  </div>
+  <div class="src">출처: 한국교육신문(2026-12-09, 2026-06-17) · 한국대학교육협의회(kcue.or.kr/univai) · Tech42 · MTN(2026-07-14) · 세계일보(2026-01-12) · Google 코리아 블로그</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>9 / 19</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 2 · Calendar</div><h2>학교·기관이 언제 사는가: 월별 구매 시기</h2><div class="ev"><span class="o">공식</span><span class="p">언론</span><span class="e">2027 일정·행동은 추정</span></div></div>
+  <div class="body">
+  <div class="cal" style="grid-template-columns:repeat(8,1fr);gap:7px">
+    <div class="m"><div class="mh">12월<small>2026</small></div><div class="mo">교육청 2027 예산 의결 · 공동구독 공고(참고)</div><div class="ma"><b>대교협 질의</b>, 처리방침·모델사 약관 확인 착수</div></div>
+    <div class="m"><div class="mh">1월<small>2027</small></div><div class="mo">대학 2차 연도 사업계획 · AI 바우처 공고 준비</div><div class="ma"><b>S2B·B2B 청구</b>, 바우처 자료·고객사 후보</div></div>
+    <div class="m hot"><div class="mh">2월</div><div class="mo">대학 AI 기본교육 연장심사·집행 마감 · AI 바우처 POOL 1차</div><div class="ma"><b>20개교·학과 제안</b>, POOL 등록</div></div>
+    <div class="m hot"><div class="mh">3월</div><div class="mo">개강·대학 2차 연도 시작 · 중점학교 특교 · 바우처 과제 신청 · 지자체 교육경비</div><div class="ma"><b>대학 계약</b>, 교사 계정 견적, 바우처 신청</div></div>
+    <div class="m"><div class="mh">4~5월</div><div class="mo">AI 바우처 선정·수행 시작 · 대학 1학기 사용</div><div class="ma">바우처 고객 <b>온보딩</b>, 대학 사용량 점검</div></div>
+    <div class="m hot"><div class="mh">6월</div><div class="mo">1학기 종료 · 대학 2학기 계획</div><div class="ma"><b>학생 계정 진행 판단</b></div></div>
+    <div class="m"><div class="mh">7~8월</div><div class="mo">교육청 묶음 사업(7월) · 대학 2학기 준비</div><div class="ma">2학기 견적, <b>총판 편입</b></div></div>
+    <div class="m"><div class="mh">9~12월</div><div class="mo">대학 2학기 · 교육청 묶음 사업(12월) · 2028 예산</div><div class="ma"><b>재계약</b>, 2028학년도 준비</div></div>
+  </div>
+  <p class="gap" style="margin-top:18px">대학·기관이 가장 많이 사는 때는 <b>2~3월</b>입니다(대학 2차 연도·개강, AI 바우처). 이때를 놓치면 다음 기회는 2학기로 밀립니다. 공동구독은 본계약 기대치가 낮아 참고로만 봅니다. 연말 불용예산 집행(11~12월)은 업계에서 흔히 말하지만 공식 근거는 찾지 못했습니다.</p>
+  </div>
+  <div class="src">출처: 대교협 대학 AI 기본교육과정 추진계획 · NIPA 2026 AI바우처 공고 · 한국교육신문(공동구독 일정) · Tech42(특교 3월) · MTN(체더스 수주 시점) · 헤럴드K(동대문구 3월 신청) · 2027 일정은 2026년 기준 추정</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>10 / 19</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 3 · Competitors</div><h2>경쟁사는 어떻게 팔고 있나</h2><div class="ev"><span class="v">업체 주장</span><span class="o">에듀집은 직접 조회</span></div></div>
+  <div class="body">
+  <table class="t" style="font-size:14px">
+    <thead><tr><th>경쟁사</th><th>판매 방식</th><th>가격 신호</th><th>조달·행정</th><th class="c">에듀집</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td><b>캐럿</b></td><td>정가 없는 견적, 명단 기반 일괄 발급(2영업일)</td><td>30명 월 90만 원 vs 개별 구독 375만 원 (1인 3만 원은 추정치로 표기)</td><td>나라장터·S2B·에듀집, 학운위 심의 자료, 세금계산서·계좌이체</td><td class="c"><span class="pill ok">확인완료</span></td></tr>
+      <tr><td><b>미리캔버스</b></td><td>교육청 협약으로 교사 무료(교육용 Pro), 학교용 Edu+</td><td>Edu+ "1인당 최소 1,100원" · 요금 페이지는 상담 후 견적</td><td>카드·계좌이체(세금계산서)·S2B</td><td class="c"><span class="pill ok">확인완료</span></td></tr>
+      <tr><td><b>망고보드</b></td><td>학생 요금제는 S2B 전용</td><td>미공개</td><td>견적서·사업자등록증 셀프 다운로드</td><td class="c"><span class="pill ok">확인완료</span></td></tr>
+      <tr><td><b>캔바</b></td><td>K-12 교사·학생 무료 (업체 안내, 이번에 원문 미확인)</td><td>0원</td><td>조달 불필요</td><td class="c"><span class="pill ok">확인완료</span></td></tr>
+      <tr><td><b>뤼튼</b></td><td>학교용 유료 상품 미확인, 시범학교·연수로 침투</td><td>-</td><td>-</td><td class="c"><span class="pill ok">확인완료</span></td></tr>
+      <tr><td><b>클래스팅</b></td><td>교육청 일괄 라이선스 (인천, 계정 연동)</td><td>미공개</td><td>교육청 SSO</td><td class="c"><span class="pill">미조회</span></td></tr>
+    </tbody>
+  </table>
+  <p class="gap">이미지·템플릿 수업은 무료 도구가 이미 가져갔습니다. 영상 생성 원가로는 1인 월 1천 원대 단가를 맞출 수 없어, TabTo가 돈을 받을 명분은 <b>고품질 영상 모델 + 한국어 조달·심의 지원</b>입니다 (추정).</p>
+  </div>
+  <div class="src">출처: carat.im/b2b/edu · edu.miricanvas.com (직접 확인) · miricanvas.com/edu/pricing · mangoboard.net · edzip.kr 검색 (2026-12-14) · 유니콘팩토리(클래스팅)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>11 / 19</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 3 · Carat</div><h2>캐럿은 조달·심의·발급을 한 동선으로 묶었습니다</h2><div class="ev"><span class="v">업체 주장</span><span class="o">에듀집 등록은 확인</span></div></div>
+  <div class="body">
+  <div class="flow" style="grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px">
+    <div class="fb"><div class="n">01</div><div class="h" style="font-size:17px">견적·제안서</div><div class="s">인원·기간 기준. 품의에 그대로 사용</div></div>
+    <div class="fb"><div class="n">02</div><div class="h" style="font-size:17px">일괄 발급</div><div class="s">확정 명단으로 2영업일 내, 기간·1인 크레딧 설정</div></div>
+    <div class="fb"><div class="n">03</div><div class="h" style="font-size:17px">전용 온보딩</div><div class="s">과정 안내·남은 크레딧·활용 사례 첫 화면</div></div>
+    <div class="fb"><div class="n">04</div><div class="h" style="font-size:17px">사용량 공유</div><div class="s">작업별·모델별·기간별 리포트</div></div>
+    <div class="fb res"><div class="n">05</div><div class="h" style="font-size:17px">정산·결과 보고</div><div class="s">세금계산서 + 사용량 리포트</div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>함께 주는 행정 자료</h3>
+      <ul class="pts"><li><b>학운위 심의 자료</b> <span>교육부 선정기준 체크리스트, 심의 안건, 개인정보 처리 안내</span></li><li><b>만 14세 미만</b> <span>보호자 동의 절차 안내</span></li><li><b>에듀파트너</b> <span>강의 경력 강사에게 연 70만 원 상당 플랜 무상 지원, 교육 요청 시 우선 섭외</span></li></ul></div>
+    <div class="card"><h3>숫자는 걸러서 볼 것</h3>
+      <ul class="pts"><li><b>144개 기관 도입</b> <span>2026년 3월 기준이라는 자체 주장. 검증 불가</span></li><li><b>S2B 실제 등록 단가</b> <span>조회하지 못함</span></li></ul></div>
+  </div>
+  </div>
+  <div class="src">출처: carat.im/b2b/bulk-supply (직접 확인) · carat.im/b2b/edu · carat.im/b2b/edu-partner · edzip.kr (캐럿AI 확인완료 2026.03.31)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>12 / 19</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 4 · Strategy</div><h2>진입 순서: 성인 시장 먼저, 미성년자는 성과를 본 뒤</h2><div class="ev"><span class="e">추정</span></div></div>
+  <div class="body">
+  <div class="stage">
+    <div class="card now"><div class="no">1단계 · 2027 상반기</div><h3>대학·훈련기관·교사 (성인)</h3><div class="cs">학운위·에듀집·보호자 동의 불필요</div>
+      <ul class="pts"><li><b>대학 AI 기본교육 20개교</b> <span>AI 소단위 전공 실습, 교수 연수</span></li><li><b>대학 학과·자체 구독</b> <span>영상·디자인·미디어 학과 단위</span></li><li><b>훈련기관·부트캠프</b> <span>기간·크레딧 한정 일괄 계정</span></li><li><b>초중고 교사 계정</b> <span>AI 중점학교 예산</span></li></ul></div>
+    <div class="card"><div class="no">2단계 · 2027 하반기</div><h3>확장과 판단</h3><div class="cs">6월에 학생 계정 진행 여부 결정</div>
+      <ul class="pts"><li><b>대학 2학기</b> <span>1단계 고객 재구매·확대</span></li><li><b>교육청 총판</b> <span>7월·12월 사업, 라인업 편입</span></li><li><b>디지털서비스몰</b> <span>5천만 원 초과 대형 계약 대비</span></li></ul></div>
+    <div class="card"><div class="no">3단계 · 2028학년도~</div><h3>초중고 학생 계정</h3><div class="cs">6월 판단 기준을 넘었을 때만</div>
+      <ul class="pts"><li><b>모델사 약관</b> <span>BytePlus·fal 나이 제한 확인</span></li><li><b>14세 미만 보호자 동의</b> <span>국외 이전 공개 포함</span></li><li><b>에듀집 '확인완료'</b> <span>학운위 심의 자료</span></li></ul></div>
+  </div>
+  <p class="gap" style="margin-top:16px"><b>6월 판단 기준(예시)</b>: 대학·기관 유료 계약 ○건 이상 · 재계약·추가 구매 의사 ○% · 개인정보·콘텐츠 안전 사고 0건 · 모델사 나이 제한 확인 완료. 기준을 넘으면 하반기에 에듀집과 동의 흐름을 갖춰 2028학년도 1학기에 열고, 못 넘으면 보류합니다.</p>
+  </div>
+  <div class="src">근거: 교육부 "학생 개인정보 없이 활용하는 SW는 해당하지 않음" · 초·중등교육법(학운위는 초중고만) · 한국대학교육협의회 추진계획 · 그 외는 PM 판단</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>13 / 19</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 4 · Offer</div><h2>교육용 상품안: 개인 구독이 아니라 기관 견적</h2><div class="ev"><span class="i">가격은 내부</span><span class="e">구성은 추정</span></div></div>
+  <div class="body">
+  <div class="two" style="grid-template-columns:1.2fr 1fr">
+    <div class="card"><h3>상품 구성안</h3><div class="cs">"기관 풀 크레딧 + 계정 수 + 이용 기간"으로 견적</div>
+      <table class="t">
+        <thead><tr><th>상품</th><th>대상</th><th>단위</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td><b>기간제 일괄 계정</b></td><td>대학 사업단·학과, 훈련기관</td><td>명단 N명 × 기간(4~12주) × 1인 크레딧</td></tr>
+          <tr><td><b>교사용 연간 계정</b></td><td>학교(중점학교 등)</td><td>교사 N명 × 12개월, 학교 풀 크레딧</td></tr>
+          <tr><td><b>방과후·수업 패키지</b></td><td>학교, 방과후 강사</td><td>학기 단위, 1인 일·월 상한</td></tr>
+          <tr><td><b>학생 계정</b> (3단계)</td><td>학운위 통과 학교</td><td>학급 단위, 보호자 동의 포함</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card"><h3>가격 포지션</h3><div class="cs">1인 월 기준</div>
+      <ul class="pts">
+        <li><b>TabTo 팀 1인권</b> <span>5만 원 · 4만 크레딧 · 이월 없음 (내부)</span></li>
+        <li><b>캐럿 예시</b> <span>약 3만 원 (토큰 사용량 기반 추정치로 표기)</span></li>
+        <li><b>미리캔버스 Edu+</b> <span>1,100원부터 (디자인 툴, 영상 생성 아님)</span></li>
+        <li><b class="o">학교 1건 예시</b> <span>30계정 × 12개월 × 5만 원 = <b style="color:var(--brand)">1,800만 원</b> → 1인 견적 한도(2천만) 안. 부가세 포함 여부는 행정실 기준 확인 필요</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="gap">"월 크레딧 이월 없음"은 학교 회계와 충돌합니다. 교육용은 <b>"계약 기간 내 자유 소진"</b>으로 바꾸고, 1인 일·월 상한으로 쏠림을 막는 업계 관행을 따릅니다.</p>
+  </div>
+  <div class="src">출처: 사내 요금 정책 · carat.im/b2b/edu · edu.miricanvas.com · S2B FAQ(1인 견적 한도)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>14 / 19</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 4 · Checklist</div><h2>준비물 체크리스트</h2><div class="ev"><span class="e">추정</span><span>담당은 가안</span></div></div>
+  <div class="body">
+  <table class="t chk" style="font-size:12.5px">
+    <thead><tr><th class="c">우선</th><th>준비물</th><th>근거</th><th>담당(가안)</th><th>목표</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span class="pri p0">P0</span></td><td>교육용 개인정보 처리방침: 수집 항목·보유기간, 학생 이미지, <b>BytePlus·fal 위탁·국외 이전</b>, 보호책임자</td><td>필수기준 ①⑤, 6대 수칙</td><td>PM · 법무</td><td>12월 말</td></tr>
+      <tr><td class="c"><span class="pri p0">P0</span></td><td><b>BytePlus·fal 약관의 사용자 나이 제한 확인</b></td><td>학생 계정 가능 여부</td><td>PM · 법무</td><td>1월</td></tr>
+      <tr><td class="c"><span class="pri p0">P0</span></td><td>학교↔TabTo 개인정보 처리 위탁 계약서 양식</td><td>학교 처리자·공급사 수탁자 구조</td><td>PM · 법무</td><td>1월 중</td></tr>
+      <tr><td class="c"><span class="pri p1">P1</span></td><td>만 14세 미만 보호자 동의, 열람·삭제·처리정지, 기관 계정 파기 → 에듀집 '확인완료'</td><td>학생 계정용, 필수기준 ③④</td><td>PM · AI 기술본부</td><td>6월</td></tr>
+      <tr><td class="c"><span class="pri p0">P0</span></td><td>S2B 공급업체 등록(범용 공동인증서) + 에듀테크몰 상품 등록</td><td>승인 약 3영업일</td><td>사업기획팀</td><td>2월 초</td></tr>
+      <tr><td class="c"><span class="pri p0">P0</span></td><td>B2B 청구: 견적서·사업자등록증 다운로드, 전자세금계산서, 계좌이체, 후불 정산</td><td>토스 카드 결제와 별도</td><td>PM · 재무</td><td>2월 초</td></tr>
+      <tr><td class="c"><span class="pri p1">P1</span></td><td>명단 기반 일괄 발급 + 기간·1인 크레딧 설정 + 사용량 리포트 콘솔</td><td>캐럿 2영업일 기준선</td><td>AI 기술본부</td><td>3월</td></tr>
+      <tr><td class="c"><span class="pri p1">P1</span></td><td>학운위 심의 자료 세트, 학교급별 안전 필터 설명서</td><td>캐럿 제공 중</td><td>PM · PD3팀</td><td>2월</td></tr>
+      <tr><td class="c"><span class="pri p1">P1</span></td><td>대학 AI 기본교육 20개교·학과 제안서, 영상 수업 커리큘럼</td><td>2차 연도 3월 시작</td><td>사업기획팀 · PD3팀</td><td>즉시~3월</td></tr>
+      <tr><td class="c"><span class="pri p1">P1</span></td><td>2천만 원 초과 대비: 학교용 규격서 예시, 리셀러 공급가·허용 정책 · 디지털서비스몰(교육목적 확약, SLA 99.5%)</td><td>2인 견적 공개 경쟁, 5천만 초과</td><td>PM · 사업기획팀</td><td>3~4월</td></tr>
+      <tr><td class="c"><span class="pri p2">P2</span></td><td>나라장터 입찰참가자격 · 교육청 SSO·총판 편입</td><td>대형 계약용</td><td>사업기획팀 · AI 기술본부</td><td>하반기</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="src">담당은 기존 마일스톤 역할 기준(PM, AI 기술본부, 사업기획팀, PD3팀)으로 넣은 가안이며 법무·재무는 사내 협조 부서 확인 필요</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>15 / 19</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Part 4 · Milestone</div><h2>2027 교육시장 진입 마일스톤</h2><div class="ev"><span class="e">계획(가안)</span></div></div>
+  <div class="body" style="justify-content:flex-start">
+  <div class="gantt">
+    <div class="hd" style="grid-row:1;text-align:left">워크스트림</div>
+    <div class="hd now" style="grid-row:1">26.12</div><div class="hd" style="grid-row:1">1월</div><div class="hd" style="grid-row:1">2월</div><div class="hd" style="grid-row:1">3월</div><div class="hd" style="grid-row:1">4월</div><div class="hd" style="grid-row:1">5월</div><div class="hd" style="grid-row:1">6월</div><div class="hd" style="grid-row:1">7월</div><div class="hd" style="grid-row:1">8월</div><div class="hd" style="grid-row:1">9월</div><div class="hd" style="grid-row:1">10월</div><div class="hd" style="grid-row:1">11월</div><div class="hd" style="grid-row:1">12월</div>
+
+    <div class="grp" style="grid-row:2">등록·서류</div>
+    <div class="nm" style="grid-row:3;grid-column:1">개인정보 처리방침·위탁<small>PM·법무</small></div><div class="br c1" style="grid-row:3;grid-column:2/4">처리방침·약관 확인</div>
+    <div class="nm" style="grid-row:4;grid-column:1">14세 동의 → 에듀집 (P1)<small>PM·기술</small></div><div class="br c2" style="grid-row:4;grid-column:5/8">동의 흐름·증빙 준비</div><div class="ms" style="grid-row:4;grid-column:8/9">◆ 확인완료</div>
+    <div class="nm" style="grid-row:5;grid-column:1">S2B 가입·상품 등록<small>사업기획</small></div><div class="br c1" style="grid-row:5;grid-column:3/5">가입·상품</div>
+    <div class="nm" style="grid-row:6;grid-column:1">나라장터 · 디지털서비스몰<small>사업기획</small></div><div class="br c4" style="grid-row:6;grid-column:5/6">입찰자격</div><div class="br c4" style="grid-row:6;grid-column:6/9">디지털서비스몰 심사·계약</div>
+
+    <div class="grp" style="grid-row:7">제품·결제</div>
+    <div class="nm" style="grid-row:8;grid-column:1">B2B 청구(세금계산서·이체)<small>PM·재무</small></div><div class="br c2" style="grid-row:8;grid-column:3/5">청구 흐름</div>
+    <div class="nm" style="grid-row:9;grid-column:1">일괄 발급·리포트 콘솔<small>기술</small></div><div class="br c2" style="grid-row:9;grid-column:3/5">개발</div><div class="ms" style="grid-row:9;grid-column:5/6">◆ 대학 계약 전</div>
+    <div class="nm" style="grid-row:10;grid-column:1">초중고 학생 계정<small>PM·기술</small></div><div class="ms" style="grid-row:10;grid-column:8/9">◆ 6월 진행 판단</div><div class="br c2" style="grid-row:10;grid-column:10/14;opacity:.6">통과 시 2028학년도 준비</div>
+
+    <div class="grp" style="grid-row:11">영업</div>
+    <div class="nm" style="grid-row:12;grid-column:1">대학 AI 기본교육·학과<small>사업기획</small></div><div class="br c3" style="grid-row:12;grid-column:2/5">20개교·학과 제안</div><div class="ms" style="grid-row:12;grid-column:5/6">◆ 3월 2차 연도</div><div class="br c3" style="grid-row:12;grid-column:10/13;opacity:.8">2학기·재계약</div>
+    <div class="nm" style="grid-row:13;grid-column:1">AI 중점학교(교사 계정)<small>사업기획</small></div><div class="br c3" style="grid-row:13;grid-column:5/7">1학기 판매</div><div class="br c3" style="grid-row:13;grid-column:9/11">2학기</div>
+        <div class="nm" style="grid-row:14;grid-column:1">교육청 총판 편입<small>사업기획</small></div><div class="br c3" style="grid-row:14;grid-column:8/10;opacity:.8">7월 사업</div><div class="br c3" style="grid-row:14;grid-column:13/15;opacity:.8">12월 사업</div>
+
+    <div class="grp" style="grid-row:15">마케팅·자료</div>
+    <div class="nm" style="grid-row:16;grid-column:1">심의 자료·커리큘럼<small>PM·PD3</small></div><div class="br c5" style="grid-row:16;grid-column:2/4">심의 세트</div><div class="br c5" style="grid-row:16;grid-column:4/7">영상 수업 커리큘럼·사례</div>
+
+    <div class="grp" style="grid-row:17">교육 밖 · AI 바우처</div>
+    <div class="nm" style="grid-row:18;grid-column:1">AI 바우처 공급기업<small>사업기획·기술</small></div><div class="br c4" style="grid-row:18;grid-column:2/4">자료·고객사 준비</div><div class="ms" style="grid-row:18;grid-column:4/5">◆ POOL 등록</div><div class="br c4" style="grid-row:18;grid-column:5/6">과제 신청</div><div class="br c4" style="grid-row:18;grid-column:7/14;opacity:.75">과제 수행 (선정 시) 5~11월</div>
+  </div>
+  <div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>P0 등록·서류</span><span><i class="sw" style="background:var(--series-4)"></i>P2 대형 계약 채널 · AI 바우처</span><span><i class="sw" style="background:var(--series-2)"></i>제품·결제</span><span><i class="sw" style="background:var(--series-3)"></i>영업</span><span><i class="sw" style="background:var(--series-5)"></i>마케팅·자료</span><span style="color:var(--brand)">◆ 마일스톤</span></div>
+  </div>
+  <div class="src">일정은 리서치에서 확인된 외부 일정(대학 사업·특교·AI 바우처·교육청 사업)에 맞춰 역산한 가안입니다. 공동구독 본계약은 기대치를 낮춰 제외했습니다. 담당은 기존 마일스톤 역할 기준.</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>16 / 19</span></div>
+</section>
+
+<!-- 17 AI voucher -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Beyond Education · AI Voucher</div><h2>교육 밖 기회: AI 바우처 공급기업</h2><div class="ev"><span class="o">공식 원문</span><span class="e">TabTo 적용은 추정</span></div></div>
+  <div class="body">
+  <div class="flow" style="grid-template-columns:1fr 40px 1fr 40px 1fr;margin:0 0 14px">
+    <div class="fb"><div class="n">정부 (과기정통부·NIPA)</div><div class="h" style="font-size:18px">수요기업에 바우처</div><div class="s">과제당 최대 2억 원. 일반·AI반도체·소상공인·글로벌 4개 분과, 산업 제한 없음</div></div>
+    <div class="fo">→</div>
+    <div class="fb"><div class="n">수요기업 + 공급기업</div><div class="h" style="font-size:18px">컨소시엄으로 신청</div><div class="s">중소·중견기업·소상공인이 공급기업을 골라 함께 신청. 정부지원금 외는 민간매칭(비율 미확인)</div></div>
+    <div class="fo">→</div>
+    <div class="fb res"><div class="n">공급기업 (TabTo)</div><div class="h" style="font-size:18px">솔루션 대금 수령</div><div class="s">NIPA가 판매 대금을 지급. POOL에 등록한 솔루션으로만 신청 가능</div></div>
+  </div>
+  <div class="two" style="grid-template-columns:1fr 1.1fr">
+    <div class="card"><h3>2026년 일정 (2027년도 비슷할 전망)</h3><div class="cs">NIPA 공고 원문 · FAQ "본 공고 2월 말~3월 초"</div>
+      <table class="t" style="font-size:13.5px">
+        <tbody>
+          <tr class="pick"><td>공급기업 POOL 1차</td><td><b>2/10~2/24</b></td></tr>
+          <tr><td>과제 공고</td><td>2/27</td></tr>
+          <tr><td>공급기업 POOL 2차(최종)</td><td>3/9~3/16</td></tr>
+          <tr><td>과제 접수 (컨소시엄)</td><td>3/16~3/30</td></tr>
+          <tr><td>과제 수행</td><td>5월~11/30</td></tr>
+        </tbody>
+      </table></div>
+    <div class="card"><h3>등록 요건과 TabTo가 할 일</h3><div class="cs">공급기업 POOL 신청안내서·작성가이드 원문</div>
+      <ul class="pts" style="font-size:13.5px">
+        <li><b>자격</b> <span>자체 개발 AI 솔루션을 가진 국내 법인. 참여제한·완전자본잠식·체납 없음. 대기업은 원칙적 불가</span></li>
+        <li><b class="o">필수 자료</b> <span>솔루션별 데이터 보유 현황 · 프레임워크 · 아키텍처(자체 또는 파인튜닝) · 학습·테스트 결과서 → 외부 전문가 검증</span></li>
+        <li><b>우대</b> <span>납품실적(세금계산서), SaaS 클라우드확인서, 제3자 테스트 결과서</span></li>
+        <li><b>선례</b> <span>캐럿(패러닷) "통합 생성형 AI 콘텐츠 제작 에이전트" 등록 확인. 멀티 LLM 기반 솔루션도 등록돼 있어 외부 모델 사용만으로 탈락하지는 않음 (추정)</span></li>
+      </ul></div>
+  </div>
+  <p class="gap" style="margin-top:12px">2027년에 들어가려면 <b>1월까지</b> TabTo 자체 기술(모델 라우팅·프롬프트 보정·워크플로·안전 필터 등) 설명자료와 테스트 결과서, 그리고 함께 신청할 <b>수요기업(광고·마케팅 영상이 필요한 중소기업·소상공인)</b>을 확보해야 합니다. 자이언트스텝은 2026년 POOL에 없음.</p>
+  </div>
+  <div class="src">출처: NIPA 2026 AI바우처 모집 공고(nipa.kr/home/2-2/16516) · 공급기업 POOL 모집 공고·신청안내서·작성가이드·FAQ(16469) · pms.ai-voucher.or.kr 공급기업 목록 (2026-12-14 조회)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>17 / 19</span></div>
+</section>
+
+<!-- 18 AI voucher calendar -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Beyond Education · AI Voucher</div><h2>AI 바우처는 매년 1분기에 등록과 신청이 몰립니다</h2><div class="ev"><span class="o">2026 공식 원문</span><span class="p">이전 해는 언론</span><span class="e">2027 준비는 추정</span></div></div>
+  <div class="body">
+  <div class="two" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>매년 반복되는 흐름</h3><div class="cs">2026 NIPA 공고 원문 · 2024~2025 공급기업 선정 보도</div>
+      <table class="t" style="font-size:13.5px">
+        <thead><tr><th>단계</th><th>2026년 실제</th><th>이전 해</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td><b>공급기업 POOL 등록</b></td><td>1차 2/10~2/24<small>2차(최종) 3/9~3/16</small></td><td>2월 말~3월 초 선정 보도<small>2024·2025</small></td></tr>
+          <tr><td>과제 공고</td><td>2/27<small>FAQ "2월 말 또는 3월 초"</small></td><td>-</td></tr>
+          <tr class="pick"><td><b>과제 신청</b> (고객사+TabTo)</td><td>3/16~3/30</td><td>-</td></tr>
+          <tr><td>평가·선정</td><td>4월 무렵 (추정)</td><td>-</td></tr>
+          <tr><td>과제 수행</td><td>5월~11/30</td><td>2025년 270억·약 130과제</td></tr>
+        </tbody>
+      </table></div>
+    <div class="card"><h3>2027년 TabTo 준비 일정 (가안)</h3><div class="cs">2026년 일정 기준 역산 · 2027년 공고는 미발표</div>
+      <ul class="pts" style="font-size:14px">
+        <li><b class="o">1월 말</b> <span>솔루션 설명자료(데이터·프레임워크·아키텍처·테스트 결과서), 완납증명서, 3개년 재무제표, 기업 규모 확인서</span></li>
+        <li><b class="o">2월 중순</b> <span>공급기업 POOL 1차 등록 신청 (놓치면 3월 2차가 마지막)</span></li>
+        <li><b class="o">2월 말</b> <span>함께 신청할 고객사(수요기업) 확정, 과제 계획서 작성 시작</span></li>
+        <li><b class="o">3월 말</b> <span>고객사와 컨소시엄으로 과제 신청 → 선정되면 5~11월 수행·대금 수령</span></li>
+      </ul></div>
+  </div>
+  <p class="gap" style="margin-top:14px">POOL 등록만으로는 매출이 생기지 않습니다. 고객사가 "TabTo로 과제를 하겠다"며 함께 신청해 <b>선정돼야</b> 대금이 들어옵니다. 등록 서류보다 <b>고객사 확보가 더 오래 걸리므로</b> 지금부터 1월까지 광고·마케팅 영상이 필요한 중소기업·소상공인 후보를 모아야 합니다.</p>
+  </div>
+  <div class="src">출처: NIPA 2026 AI바우처 모집 공고(16516) · 공급기업 POOL 모집 공고·FAQ(16469) · 한국경제(2025-02-25) · 바이라인네트워크(2025-03) · 디지털데일리(2024-03-04) · 헬로티(2025 통합설명회)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>18 / 19</span></div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="sec"><div class="eyebrow">Open Items</div><h2>확인하지 못한 것과 바로 할 일</h2></div>
+  <div class="body">
+  <div class="two">
+    <div class="card"><h3>미확인 · 원문 대조에서 고친 것</h3>
+      <ul class="pts">
+        <li><b>미확인</b> <span>에듀집 공급사 가입 요건·비용, S2B 판매 수수료, 공동구독 대상 서비스 범위, 2027 초중고 AI 세부 예산, 학운위 면제 법안 진행</span></li>
+        <li><b>표현 수정</b> <span>사학진흥재단은 "대표 협상"이 아니라 협의체와 공동 협상하는 지원기관 · 재도약대학 "정부안 대비 감액"은 원문에 없어 뺌</span></li>
+        <li><b>시행일</b> <span>교육부 보도자료에는 시행일 표기가 없음. 2026학년도 신학기 적용은 언론 보도 기준</span></li>
+      </ul></div>
+    <div class="card"><h3>이번 주 할 일</h3>
+      <ul class="pts">
+        <li><b class="o">사학진흥재단 공동구독 공고</b> <span>12월 공고 원문 확인, 영상·이미지 생성 포함 여부 문의</span></li>
+        <li><b class="o">에듀집 운영센터</b> <span>02-450-3550 · 기업 가입 요건·심사 기간 문의</span></li>
+        <li><b class="o">S2B 고객센터</b> <span>1577-3309 · 구독형 SW 분류, 수수료, 카드·이체 결제</span></li>
+        <li><b>개인정보 처리방침 초안</b> <span>BytePlus·fal 위탁·국외 이전 항목부터</span></li>
+      </ul></div>
+  </div>
+  </div>
+  <div class="src">원문 대조: 교육부 보도자료, edzip.kr, digitalmarket.kr, S2B FAQ, KEFA 공지, 한국교육신문·Tech42·MTN·더팩트 기사, carat.im, edu.miricanvas.com (2026-12-14)</div>
+  <div class="foot"><span>TabTo · 2027 교육시장 진입</span><span>19 / 19</span></div>
+</section>
+
+</div>
+</div>
+</body>
+</html>
