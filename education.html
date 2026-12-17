@@ -141,13 +141,46 @@ table.t.chk td,table.t.chk th{padding:6px 8px}
 .lanes .fb{padding:11px 16px}
 .lanes .fb .h{font-size:18px}
 .fb.skip{border-style:dashed;border-color:var(--border);opacity:.6}
+.bar .btns{display:flex;gap:8px}
+body.present{overflow:hidden}
+body.present .bar{display:none}
+body.present .viz-root{height:100vh;min-height:0;overflow:hidden}
+body.present .deck{position:fixed;left:50%;top:50%;width:1280px;height:720px;margin:0;transform:translate(-50%,-50%) scale(var(--ps,1));transform-origin:center center}
+body.present .slide{display:none;border:0}
+body.present .slide.on{display:flex}
+.pnav{display:none}
+body.present .pnav{display:flex;position:fixed;z-index:50;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;cursor:pointer;font-family:var(--font-display);opacity:.25;transition:opacity .15s;user-select:none}
+body.present .pnav:hover{opacity:1}
+body.present .pnav.prev,body.present .pnav.next{top:50%;width:44px;height:44px;margin-top:-22px;font-size:22px}
+body.present .pnav.prev{left:14px}
+body.present .pnav.next{right:14px}
+body.present .pnav.exit{top:14px;right:14px;height:30px;padding:0 12px;font-size:12px}
+body.present .pnav.cnt{bottom:12px;left:50%;transform:translateX(-50%);height:26px;padding:0 12px;font-size:12px;cursor:default}
+body.present.idle,body.present.idle *{cursor:none}
+body.present.idle .pnav{opacity:0}
+@media print{.pnav{display:none !important}}
+.bar .ghost{font:600 13px var(--font-sans);color:var(--text-primary);background:transparent;border:1px solid var(--border);border-radius:8px;padding:7px 13px;cursor:pointer}
+.bar .ghost:hover{border-color:var(--axis)}
+.bar .sortonly,.bar .sorthint{display:none}
+body.sort .bar{position:sticky;top:0;z-index:40;background:#000}
+body.sort .bar .sortonly{display:inline-block}
+body.sort .bar .sorthint{display:inline}
+body.sort .bar .normhint,body.sort .bar .normonly{display:none}
+body.sort .deck{width:auto;max-width:1720px;padding:20px 16px 60px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;counter-reset:sl}
+body.sort .slide{zoom:.25;flex:none;cursor:grab;border:4px solid var(--border);border-radius:24px;counter-increment:sl;user-select:none}
+body.sort .slide *{pointer-events:none}
+body.sort .slide:hover{border-color:var(--axis)}
+body.sort .slide.drag{opacity:.35;border-color:var(--brand)}
+body.sort .slide.moved{border-color:var(--brand)}
+body.sort .slide::after{content:counter(sl);position:absolute;top:20px;left:20px;z-index:9;min-width:96px;text-align:center;font:700 56px var(--font-display);color:#fff;background:var(--brand);border-radius:16px;padding:6px 22px}
+@media print{body.sort .deck{display:block;padding:0;max-width:none;width:1280px}body.sort .slide{zoom:1;border:0;border-radius:0}body.sort .slide::after{display:none}}
 @page{size:1280px 720px;margin:0}
 @media print{.bar{display:none !important}.slide{break-after:page;border:0}}
 </style>
 </head>
 <body>
 <div class="viz-root">
-<div class="bar"><span>TabTo · 2027 교육시장 진입과 정부 AI 예산 통로 · 리서치·마일스톤 · 2026.12.17 기준</span><button type="button" class="pdf" onclick="window.print()">PDF 다운로드</button></div>
+<div class="bar"><span class="sorthint">장표를 끌어서 순서를 바꾸세요 · 주황 테두리 = 자리가 바뀐 장 · 순서는 이 브라우저에만 저장됩니다</span><span class="normhint">TabTo · 2027 교육시장 진입과 정부 AI 예산 통로 · 리서치·마일스톤 · 2026.12.17 기준</span><span class="btns"><button type="button" class="ghost sortonly" onclick="resetOrder()">원래 순서로</button><button type="button" class="ghost sortonly" onclick="copyOrder(this)">순서 복사</button><button type="button" class="ghost" id="sortBtn" onclick="toggleSort()">장표 정렬</button><button type="button" class="pdf normonly" onclick="startPresent()" title="단축키 F">프레젠테이션</button><button type="button" class="pdf normonly" onclick="window.print()">PDF 다운로드</button></span></div>
 <div class="deck">
 
 <!-- 1 -->
@@ -184,7 +217,7 @@ table.t.chk td,table.t.chk th{padding:6px 8px}
 
 <!-- 2 -->
 <section class="slide">
-  <div class="sec"><div class="eyebrow">Summary</div><h2>핵심 결론: 바로 매출은 대학 직접 계약, 나머지 통로는 신뢰와 관찰입니다</h2><div class="ev"><span class="o">공식</span><span class="e">판정은 추정</span></div></div>
+  <div class="sec"><div class="eyebrow">Summary</div><h2>핵심 결론</h2><div class="ev"><span class="o">공식</span><span class="e">판정은 추정</span></div></div>
   <div class="body" style="justify-content:flex-start;padding-top:26px">
   <p class="big">다섯 통로 중 2027년 상반기에 매출이 되는 것은 <b>대학 직접 계약</b> 하나입니다.<br>학교·공공 조달과 AI 바우처는 <b>신뢰를 쌓는 통로</b>로 병행하고,<br>연구과제와 모두의 AI는 <b>공고를 보고 판단</b>합니다.</p>
   <div class="tiles k5" style="margin-top:4px"><div class="tile hot" style="padding:16px 16px"><div class="l">① 대학 직접 계약</div><div class="v" style="font-size:28px">3월 계약</div><div class="d" style="font-size:12.5px">대학 AI 기본교육 20개교부터, 이어서 AI중심대학 18개교. 심의·보호자 동의 없음. <b>바로 매출</b> (6~9장)</div><a class="lk" href="https://www.kcue.or.kr/univai/usr/wap/detail.do?app=14460&amp;seq=16440" target="_blank">근거: 교육부 선정 결과 ↗</a></div><div class="tile" style="padding:16px 16px"><div class="l">② 학교·공공 조달</div><div class="v" style="font-size:28px">6월 판단</div><div class="d" style="font-size:12.5px">5월 S2B 등록, 2학기 교사 계정. 초중고 학생은 6월에 판단해 고등학생부터 (10~15장)</div><a class="lk" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=105007&amp;lev=0&amp;m=020" target="_blank">근거: 교육부 보도자료 ↗</a></div><div class="tile" style="padding:16px 16px"><div class="l">③ AI 바우처</div><div class="v" style="font-size:28px">2월 등록</div><div class="d" style="font-size:12.5px">공급기업 등록과 수요기업 확보. 건당 매출은 작고 도입 사례가 목적 (16~18장)</div><a class="lk" href="https://www.nipa.kr/home/2-2/16516" target="_blank">근거: NIPA 공고 ↗</a></div><div class="tile" style="padding:16px 16px"><div class="l">④ 정부 연구과제</div><div class="v" style="font-size:28px">1월 판단</div><div class="d" style="font-size:12.5px">KOCCA AI 콘텐츠 제작지원이 가장 가까움. 자격 확인 뒤 신청 여부 결정 (19장)</div><a class="lk" href="https://www.heraldk.com/article/2026022321553923985" target="_blank">근거: 헤럴드경제 ↗</a></div><div class="tile" style="padding:16px 16px"><div class="l">⑤ 모두의 AI</div><div class="v" style="font-size:28px">공모 없음</div><div class="d" style="font-size:12.5px">주사업자 선정 완료. 1분기 공고와 컨소시엄 파트너 모집 확인 (20장)</div><a class="lk" href="https://ai4all.go.kr/" target="_blank">근거: 공식 누리집 ↗</a></div></div>
@@ -789,5 +822,66 @@ table.t.chk td,table.t.chk th{padding:6px 8px}
 
 </div>
 </div>
+<script>
+(function(){
+  var KEY='tabto-edu-deck-order-v1',deck=document.querySelector('.deck'),b=document.body,dragEl=null;
+  function all(){return [].slice.call(deck.querySelectorAll('.slide'));}
+  all().forEach(function(s,k){s.dataset.o=k;});
+  var N=all().length;
+  function renum(){all().forEach(function(s,k){var f=s.querySelector('.foot'),c=f&&f.lastElementChild;if(c&&/^\d+ \/ \d+$/.test(c.textContent.trim()))c.textContent=(k+1)+' / '+N;s.classList.toggle('moved',+s.dataset.o!==k);});}
+  function order(){return all().map(function(s){return +s.dataset.o;});}
+  function apply(o){var m={};all().forEach(function(s){m[s.dataset.o]=s;});o.forEach(function(k){deck.appendChild(m[k]);});renum();}
+  function valid(o){if(!Array.isArray(o)||o.length!==N)return false;var seen={};for(var k=0;k<N;k++){var v=o[k];if(typeof v!=='number'||v<0||v>=N||v%1||seen[v])return false;seen[v]=1;}return true;}
+  function save(){var o=order(),same=o.every(function(v,k){return v===k;});try{if(same)localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  try{var st=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(st))apply(st);}catch(e){}
+  function setSort(on){b.classList.toggle('sort',on);all().forEach(function(s){s.draggable=on;});document.getElementById('sortBtn').textContent=on?'정렬 완료':'장표 정렬';if(on)scrollTo(0,0);}
+  window.toggleSort=function(){setSort(!b.classList.contains('sort'));};
+  window.endSort=function(){if(b.classList.contains('sort'))setSort(false);};
+  window.resetOrder=function(){var o=[];for(var k=0;k<N;k++)o.push(k);apply(o);save();};
+  window.copyOrder=function(btn){var t=order().map(function(v){return v+1;}).join(', ');function done(){btn.textContent='복사됨';setTimeout(function(){btn.textContent='순서 복사';},1500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('현재 순서 (원래 장 번호)',t);});else prompt('현재 순서 (원래 장 번호)',t);};
+  deck.addEventListener('dragstart',function(e){var s=e.target.closest&&e.target.closest('.slide');if(!s||!b.classList.contains('sort'))return;dragEl=s;s.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',s.dataset.o);}catch(x){}});
+  deck.addEventListener('dragover',function(e){if(!dragEl)return;e.preventDefault();e.dataTransfer.dropEffect='move';var t=e.target.closest&&e.target.closest('.slide');if(!t||t===dragEl)return;var l=all();if(l.indexOf(dragEl)<l.indexOf(t))deck.insertBefore(dragEl,t.nextSibling);else deck.insertBefore(dragEl,t);});
+  deck.addEventListener('drop',function(e){if(dragEl)e.preventDefault();});
+  deck.addEventListener('dragend',function(){if(!dragEl)return;dragEl.classList.remove('drag');dragEl=null;renum();save();});
+  addEventListener('keydown',function(e){if(e.key==='Escape')window.endSort();});
+})();
+</script>
+<div class="pnav prev" id="pPrev" title="이전 (←)">‹</div>
+<div class="pnav next" id="pNext" title="다음 (→)">›</div>
+<div class="pnav exit" id="pExit" title="끝내기 (Esc)">끝내기 · Esc</div>
+<div class="pnav cnt" id="pCnt"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.deck .slide')),i=0,on=false,idleT=null,b=document.body,root=document.documentElement;
+  function fit(){b.style.setProperty('--ps',Math.min(innerWidth/1280,innerHeight/720));}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i);});document.getElementById('pCnt').textContent=(i+1)+' / '+slides.length;}
+  function nearest(){var best=0,bd=1e9;slides.forEach(function(s,k){var d=Math.abs(s.getBoundingClientRect().top);if(d<bd){bd=d;best=k;}});return best;}
+  function start(){if(on)return;if(window.endSort)window.endSort();slides=[].slice.call(document.querySelectorAll('.deck .slide'));var n=nearest();on=true;b.classList.add('present');fit();show(n);wake();if(root.requestFullscreen){var p=root.requestFullscreen();if(p&&p.catch)p.catch(function(){});}}
+  function stop(){if(!on)return;on=false;b.classList.remove('present','idle');slides.forEach(function(s){s.classList.remove('on');});if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();slides[i].scrollIntoView();}
+  function wake(){b.classList.remove('idle');clearTimeout(idleT);if(on)idleT=setTimeout(function(){b.classList.add('idle');},2500);}
+  window.startPresent=start;
+  document.getElementById('pPrev').onclick=function(){show(i-1);};
+  document.getElementById('pNext').onclick=function(){show(i+1);};
+  document.getElementById('pExit').onclick=stop;
+  addEventListener('resize',function(){if(on)fit();});
+  addEventListener('mousemove',wake);
+  document.addEventListener('fullscreenchange',function(){if(on&&!document.fullscreenElement)stop();else if(on)fit();});
+  addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!on){if(document.body.classList.contains('sort'))return;if(e.key==='f'||e.key==='F'||e.key==='F5'){e.preventDefault();start();}return;}
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
+    else if(k==='Home'){e.preventDefault();show(0);}
+    else if(k==='End'){e.preventDefault();show(slides.length-1);}
+    else if(k==='Escape'){stop();}
+    wake();
+  });
+  var tx=null;
+  addEventListener('touchstart',function(e){if(on)tx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(!on||tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));},{passive:true});
+})();
+</script>
 </body>
 </html>
